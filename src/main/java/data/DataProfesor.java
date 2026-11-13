@@ -23,6 +23,7 @@ public class DataProfesor {
                     p.setIdProfesor(rs.getInt("id"));
                     p.setNombreCompleto(rs.getString("nombre_completo"));
                     p.setTelefono(rs.getString("telefono"));
+                    p.setCodPais(rs.getString("cod_pais"));
                     p.setMail(rs.getString("mail"));
 
                     profesores.add(p);
@@ -61,6 +62,7 @@ public class DataProfesor {
                 p.setIdProfesor(rs.getInt("id"));
                 p.setNombreCompleto(rs.getString("nombre_completo"));
                 p.setTelefono(rs.getString("telefono"));
+                p.setCodPais(rs.getString("cod_pais"));
                 p.setMail(rs.getString("mail"));
             }
 
@@ -86,12 +88,13 @@ public class DataProfesor {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "INSERT INTO profesor (nombre_completo, telefono, mail) VALUES (?, ?, ?)",
+                "INSERT INTO profesor (nombre_completo, telefono, mail, cod_pais) VALUES (?, ?, ?, ?)",
                 PreparedStatement.RETURN_GENERATED_KEYS
             );
             stmt.setString(1, p.getNombreCompleto());
             stmt.setString(2, p.getTelefono());
             stmt.setString(3, p.getMail());
+            stmt.setString(4, p.getCodPais());
 
             stmt.executeUpdate();
 
@@ -119,12 +122,13 @@ public class DataProfesor {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "UPDATE profesor SET nombre_completo=?, telefono=?, mail=? WHERE id=?"
+                "UPDATE profesor SET nombre_completo=?, telefono=?, mail=?, cod_pais=?  WHERE id=?"
             );
             stmt.setString(1, p.getNombreCompleto());
             stmt.setString(2, p.getTelefono());
             stmt.setString(3, p.getMail());
-            stmt.setInt(4, p.getIdProfesor());
+            stmt.setString(4, p.getCodPais());
+            stmt.setInt(5, p.getIdProfesor());
 
             stmt.executeUpdate();
 

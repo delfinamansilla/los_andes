@@ -8,6 +8,7 @@ interface Usuario {
     nombreCompleto: string;
     dni: string;
     mail: string;
+	cod_pais: string;
     telefono: string;
 }
 
@@ -62,7 +63,7 @@ const AdminsPendientes = () => {
                                     <td>{a.nombreCompleto}</td>
                                     <td>{a.dni}</td>
                                     <td>{a.mail}</td>
-                                    <td>{a.telefono}</td>
+                                    <td>{a.cod_pais} {a.telefono}</td>
                                     <td className="acciones-socio">
                                         <button className="btn-aprobar" onClick={() => aprobar(a.id)}>
                                             Aprobar

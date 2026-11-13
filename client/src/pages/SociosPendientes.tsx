@@ -8,6 +8,7 @@ interface Usuario{
     nombreCompleto:string;
     dni:string;
     mail:string;
+	cod_pais: string;
     telefono:string;
 }
 
@@ -92,7 +93,7 @@ const SociosPendientes = () =>{
                             <td>{s.nombreCompleto}</td>
                             <td>{s.dni}</td>
                             <td>{s.mail}</td>
-                            <td>{s.telefono}</td>
+                            <td>{s.cod_pais} {s.telefono}</td>
 
 							<td className="acciones-socio">
 

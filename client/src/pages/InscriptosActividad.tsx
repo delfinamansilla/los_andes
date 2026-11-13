@@ -9,6 +9,7 @@ interface Socio {
   nombre_completo: string;
   mail: string;
   telefono: string;
+  cod_pais: string;
 }
 
 const InscriptosActividad: React.FC = () => {
@@ -70,7 +71,7 @@ const InscriptosActividad: React.FC = () => {
 	                      <td>{socio.dni}</td>
 	                      <td>{socio.nombre_completo}</td>
 	                      <td>{socio.mail}</td>
-	                      <td>{socio.telefono}</td>
+	                      <td>{socio.cod_pais} {socio.telefono}</td>
 	                    </tr>
 	                  ))}
 	                </tbody>

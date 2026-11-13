@@ -200,8 +200,13 @@ public class LogicUsuario {
             throw new Exception("El DNI ya se encuentra registrado para otro usuario.");
         }
 
-        if (u.getTelefono() != null && !u.getTelefono().isEmpty() && !u.getTelefono().matches("\\d+")) {
-            throw new Exception("El teléfono solo puede contener números.");
+        if (u.getTelefono() != null && !u.getTelefono().isEmpty()) {
+            if (u.getCodPais() == null || !u.getCodPais().matches("\\+\\d{1,3}")) {
+                throw new Exception("El código de país no es válido (ej: +54).");
+            }
+            if (!u.getTelefono().matches("\\d{6,14}")) {
+                throw new Exception("El teléfono debe contener solo números (entre 6 y 14 dígitos), sin el código de país.");
+            }
         }
 
         String rol = u.getRol();

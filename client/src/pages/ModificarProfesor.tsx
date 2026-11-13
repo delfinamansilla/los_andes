@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import NavbarAdmin from '../pages/NavbarAdmin';
 import '../styles/ModificarProfesor.css'; 
 import { API_URL } from "../config";
+import { CODIGOS_PAIS } from "../codigosPais";
 
 interface Profesor {
   id: number;
   nombre_completo: string;
+  cod_pais: string;
   telefono: string;
   mail: string;
 }
@@ -16,6 +18,7 @@ const ModificarProfesor: React.FC = () => {
 
   const [idProfesor, setIdProfesor] = useState<number | null>(null);
   const [nombreCompleto, setNombreCompleto] = useState('');
+  const [codPais, setCodPais] = useState('');
   const [telefono, setTelefono] = useState('');
   const [mail, setMail] = useState('');
 
@@ -31,6 +34,7 @@ const ModificarProfesor: React.FC = () => {
       
       setIdProfesor(profesor.id);
       setNombreCompleto(profesor.nombre_completo);
+	  setCodPais(profesor.cod_pais || '');
       setTelefono(profesor.telefono);
       setMail(profesor.mail);
     } else {
@@ -57,6 +61,7 @@ const ModificarProfesor: React.FC = () => {
         params.append('action', 'actualizar');
         params.append('id', String(idProfesor));
         params.append('nombre_completo', nombreCompleto);
+		params.append('cod_pais', codPais);
         params.append('telefono', telefono);
         params.append('mail', mail);
 
@@ -106,6 +111,25 @@ const ModificarProfesor: React.FC = () => {
             </div>
             <div className="form-group">
               <label htmlFor="telefono">Teléfono</label>
+			  <div className="telefono-row">
+			    <select id="cod_pais" value={codPais} onChange={(e) => setCodPais(e.target.value)} required>
+			      <option value="" disabled>País</option>
+			      {CODIGOS_PAIS.map((c) => (
+			        <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
+			      ))}
+			    </select>
+			    <input
+			      id="telefono" type="tel" className="inp"
+			      value={telefono}
+			      onChange={(e) => setTelefono(e.target.value)}
+			    />
+			  </div>
+			  <select id="cod_pais" className="inp" value={codPais} onChange={(e) => setCodPais(e.target.value)}>
+			  <option value="" disabled>Seleccioná un país</option>
+			  {CODIGOS_PAIS.map((c) => (
+			    <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
+			  ))}
+			  </select>
               <input
                 id="telefono" type="tel" className="inp"
                 value={telefono} 

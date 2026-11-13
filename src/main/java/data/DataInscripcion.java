@@ -89,7 +89,7 @@ public class DataInscripcion {
         LinkedList<entities.Usuario> usuarios = new LinkedList<>();
 
         try {
-            String sql = "SELECT u.id, u.dni, u.nombre_completo, u.mail, u.telefono " +
+            String sql = "SELECT u.id, u.dni, u.nombre_completo, u.mail, u.telefono, u.cod_pais " +
                          "FROM usuario u " +
                          "INNER JOIN inscripcion i ON u.id = i.id_usuario " +
                          "WHERE i.id_actividad = ?";
@@ -109,6 +109,7 @@ public class DataInscripcion {
                 u.setNombreCompleto(rs.getString("nombre_completo"));
                 u.setMail(rs.getString("mail"));
                 u.setTelefono(rs.getString("telefono"));
+                u.setCodPais(rs.getString("cod_pais"));
                 usuarios.add(u);
             }
         } catch (SQLException e) {

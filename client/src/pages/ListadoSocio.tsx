@@ -9,6 +9,7 @@ interface Socio {
   nombre_completo: string;
   dni: string;
   mail: string;
+  cod_pais: string;
   telefono: string;
   rol: string;
 }
@@ -145,7 +146,7 @@ const ListadoSocios: React.FC = () => {
                     <td>{socio.dni}</td>
                     <td>{socio.nombre_completo}</td>
                     <td>{socio.mail}</td>
-                    <td>{socio.telefono}</td>
+                    <td>{socio.cod_pais} {socio.telefono}</td>
                     <td className="actions-cell" style={{ justifyContent: 'center' }}>
                       <button 
                         className="btn-cuotas"
