@@ -11,7 +11,7 @@ public class AppConfig {
     private static final String FRONTEND_URL =
         System.getenv().getOrDefault(
             "FRONTEND_URL",
-            "https://manor-routine-boundaries-interaction.trycloudflare.com"
+            "https://thin-dream-majority-performed.trycloudflare.com"
         );
 
     private static final String BACKEND_URL =
