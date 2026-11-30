@@ -73,5 +73,35 @@ public class DataPrereservaCancha {
 	        stmt.executeUpdate();
 	    }
 	}
+	public java.util.LinkedList<PrereservaCancha> getPendientesByUsuario(int idUsuario) throws Exception {
+	    String sql = "SELECT * FROM prereserva_cancha WHERE id_usuario = ? AND expiracion > NOW() ORDER BY fecha, hora_desde";
+	    java.util.LinkedList<PrereservaCancha> lista = new java.util.LinkedList<>();
+	    try (Connection conn = DbConnector.getInstancia().getConn();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        stmt.setInt(1, idUsuario);
+	        ResultSet rs = stmt.executeQuery();
+	        while (rs.next()) {
+	            PrereservaCancha p = new PrereservaCancha();
+	            p.setId(rs.getInt("id"));
+	            p.setIdCancha(rs.getInt("id_cancha"));
+	            p.setIdUsuario(rs.getInt("id_usuario"));
+	            p.setFecha(rs.getDate("fecha").toLocalDate());
+	            p.setHoraDesde(rs.getTime("hora_desde").toLocalTime());
+	            p.setHoraHasta(rs.getTime("hora_hasta").toLocalTime());
+	            lista.add(p);
+	        }
+	    }
+	    return lista;
+	}
+
+	public void deleteByIdAndUsuario(int id, int idUsuario) throws Exception {
+	    String sql = "DELETE FROM prereserva_cancha WHERE id = ? AND id_usuario = ?";
+	    try (Connection conn = DbConnector.getInstancia().getConn();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        stmt.setInt(1, id);
+	        stmt.setInt(2, idUsuario);
+	        stmt.executeUpdate();
+	    }
+	}
 
 }

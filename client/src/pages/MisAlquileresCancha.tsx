@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import NavbarSocio from './NavbarSocio';
-import '../styles/MisAlquileresCancha.css';
+import '../styles/MisAlquileresSalon.css';
 import Footer from './Footer';
 import { API_URL } from "../config";
 
@@ -23,6 +23,7 @@ interface Alquiler {
 
 interface ReservaConDetalle extends Alquiler {
   datosCancha?: Cancha;
+  pendiente?: boolean;
 }
 
 const MisAlquileresCancha: React.FC = () => {
@@ -31,6 +32,7 @@ const MisAlquileresCancha: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const [showModalEliminar, setShowModalEliminar] = useState(false);
+  const [mensajeExito, setMensajeExito] = useState<string | null>(null);
   const [reservaAEliminar, setReservaAEliminar] = useState<ReservaConDetalle | null>(null);
 
   const navigate = useNavigate();
@@ -47,13 +49,22 @@ const MisAlquileresCancha: React.FC = () => {
 
       const resReservas = await fetch(`${API_URL}/alquiler_cancha?action=mis_reservas&idUsuario=${usuario.id}`);
       if (!resReservas.ok) throw new Error('Error al obtener reservas');
-      const dataReservas: Alquiler[] = await resReservas.json();
+	  const dataReservas: Alquiler[] = await resReservas.json();
 
-      const resCanchas = await fetch(`${API_URL}/cancha?action=listar`);
-      if (!resCanchas.ok) throw new Error('Error al obtener canchas');
-      const dataCanchas: Cancha[] = await resCanchas.json();
+	  const resPend = await fetch(`${API_URL}/alquiler_cancha?action=mis_pendientes&idUsuario=${usuario.id}`);
+	  if (!resPend.ok) throw new Error('Error al obtener reservas pendientes');
+	  const dataPend: Alquiler[] = await resPend.json();
 
-      const reservasCombinadas = dataReservas.map((reserva) => {
+	  const resCanchas = await fetch(`${API_URL}/cancha?action=listar`);
+	  if (!resCanchas.ok) throw new Error('Error al obtener canchas');
+	  const dataCanchas: Cancha[] = await resCanchas.json();
+
+	  const todas = [
+	    ...dataReservas.map(r => ({ ...r, pendiente: false })),
+	    ...dataPend.map(r => ({ ...r, pendiente: true })),
+	  ].sort((a, b) => (a.fecha_alquiler + a.hora_desde).localeCompare(b.fecha_alquiler + b.hora_desde));
+
+	  const reservasCombinadas = todas.map((reserva) => {
         const canchaEncontrada = dataCanchas.find(c => c.id === reserva.id_cancha);
         return {
           ...reserva,
@@ -82,12 +93,17 @@ const MisAlquileresCancha: React.FC = () => {
   const confirmarEliminar = async () => {
     if (!reservaAEliminar) return;
     try {
-      const res = await fetch(`${API_URL}/alquiler_cancha?action=eliminar&id=${reservaAEliminar.id}`);
+		const url = reservaAEliminar.pendiente
+		  ? `${API_URL}/alquiler_cancha?action=eliminar_pendiente&id=${reservaAEliminar.id}&idUsuario=${reservaAEliminar.id_usuario}`
+		  : `${API_URL}/alquiler_cancha?action=eliminar&id=${reservaAEliminar.id}`;
+		const res = await fetch(url);
       if (!res.ok) throw new Error('No se pudo eliminar');
 
       setShowModalEliminar(false);
       setReservaAEliminar(null);
-      setReservas(prev => prev.filter(r => r.id !== reservaAEliminar.id));
+      setReservas(prev => prev.filter(r => !(r.id === reservaAEliminar.id && r.pendiente === reservaAEliminar.pendiente)));
+	  setMensajeExito('Reserva cancelada correctamente');
+	  setTimeout(() => setMensajeExito(null), 3000);
     } catch (err: any) {
       alert(err.message);
       setShowModalEliminar(false);
@@ -105,6 +121,7 @@ const MisAlquileresCancha: React.FC = () => {
 
         {loading && <p className="loading-text">Cargando...</p>}
         {error && <p className="error-msg">{error}</p>}
+		{mensajeExito && <p style={{ color: '#2e7d32', fontWeight: 600, textAlign: 'center' }}>{mensajeExito}</p>}
 
         {!loading && !error && reservas.length === 0 && (
           <div className="empty-state">
@@ -120,11 +137,14 @@ const MisAlquileresCancha: React.FC = () => {
 
         <div className="lista-reservas">
           {reservas.map((item) => (
-            <div key={item.id} className="reserva-card">
+              <div key={`${item.pendiente ? 'p' : 'c'}-${item.id}`} className="reserva-card">
               <div className="reserva-content">
-                <div className="card-header">
-                  <h3>Cancha {item.datosCancha?.nro_cancha || item.id_cancha}</h3>
-                </div>
+			  <div className="card-header">
+			    <h3>Cancha {item.datosCancha?.nro_cancha || item.id_cancha}</h3>
+				<span className={`estado-badge ${item.pendiente ? 'pendiente' : ''}`}>
+				  {item.pendiente ? 'Pendiente de confirmación' : 'Confirmado'}
+				</span>
+			  </div>
 
                 <div className="card-body">
                   <div className="dato-item">
@@ -137,14 +157,24 @@ const MisAlquileresCancha: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="card-footer">
-                  <button
-                    className="btn-cancelar-reserva"
-                    onClick={() => handleEliminar(item)}
-                  >
-                    <i className="fa-solid fa-trash"></i> Cancelar Reserva
-                  </button>
-                </div>
+				<div className="card-footer">
+				  {item.pendiente ? (
+				    <p className="aviso-pendiente">Confirmala desde el enlace que te enviamos por mail.</p>
+				  ) : (
+				    <button
+				      className="btn-descargar"
+				      onClick={() => window.open(`${API_URL}/alquiler_cancha?action=descargar_constancia&id_cancha=${item.id_cancha}&id_usuario=${item.id_usuario}&fecha=${item.fecha_alquiler}&hora_desde=${item.hora_desde}&hora_hasta=${item.hora_hasta}`)}
+				    >
+				      <i className="fa-solid fa-file-pdf"></i> Descargar Constancia
+				    </button>
+				  )}
+				  <button
+				    className="btn-cancelar-reserva"
+				    onClick={() => handleEliminar(item)}
+				  >
+				    <i className="fa-solid fa-trash"></i> Cancelar Reserva
+				  </button>
+				</div>
               </div>
             </div>
           ))}

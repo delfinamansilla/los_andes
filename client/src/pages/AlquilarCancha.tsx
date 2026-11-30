@@ -121,8 +121,10 @@ const AlquilarCancha: React.FC = () => {
 	      navigate('/inicio-socio');
 	    }, 10000);
 	  } else {
-	    setModalType('error');
-	    setModalMessage('No se pudo iniciar la reserva.');
+		setModalType('error');
+		let msg = 'No se pudo iniciar la reserva.';
+		try { msg = JSON.parse(text).error || msg; } catch {}
+		setModalMessage(msg);
 	  }
     } catch (err) {
       setModalMessage('Error de conexión con el servidor.');

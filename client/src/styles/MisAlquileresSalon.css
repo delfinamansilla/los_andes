@@ -121,31 +121,52 @@
   color: #20321E;
 }
 
-
 .card-footer {
-  
   display: flex;
-  justify-content: center; /* Esto lo centra horizontalmente */
-  margin-top: 15px; 
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-descargar,
+.btn-cancelar-reserva {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.btn-descargar {
+  background-color: #20321E;
+  color: #DDD8CA;
+  border: 2px solid #20321E;
+}
+
+.btn-descargar:hover {
+  background-color: #3a5134;
+  border-color: #3a5134;
 }
 
 .btn-cancelar-reserva {
-  background-color: #20321E;
-  color: #DDD8CA;
-  padding: 10px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  border: none;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: 0.2s;
+  background-color: transparent;
+  color: #b91c1c;
+  border: 2px solid #b91c1c;
 }
 
 .btn-cancelar-reserva:hover {
-  background-color: #3a5134;
+  background-color: #b91c1c;
+  color: #ffffff;
 }
 
 .empty-state {
@@ -217,4 +238,44 @@
   color: #20321E;
   font-weight: 700;
   cursor: pointer;
+}
+.mis-reservas-page .reserva-card {
+  max-height: none;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  background: #DDD8CA;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.mis-reservas-page .reserva-card:hover {
+  background: #DDD8CA;
+  border: none;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.mis-reservas-page .card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+.mis-reservas-page .card-header {
+  flex-wrap: wrap;
+}
+
+.estado-badge.pendiente {
+  background-color: #b7791f;
+  color: #ffffff;
+}
+
+.aviso-pendiente {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #20321E;
+  text-align: center;
 }
