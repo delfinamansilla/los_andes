@@ -3,6 +3,16 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { polyfillCountryFlagEmojis } from "country-flag-emoji-polyfill";
+
+polyfillCountryFlagEmojis();
+
+// esto es para la vuelta de MP por la URL del túnel, lo pasamos a localhost manteniendo la ruta y los parámetros
+if (window.location.hostname.endsWith('trycloudflare.com')) {
+  window.location.replace(
+    'http://localhost:3000' + window.location.pathname + window.location.search
+  );
+}
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

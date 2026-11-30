@@ -12,11 +12,12 @@ public class Usuario {
     private String contrasenia;
     private boolean estado;
     private String rol;
+    private String cod_pais;
 
 
 
     public Usuario(String nombre_completo, String dni, String telefono, String mail,
-                   LocalDate fecha_nacimiento, String contrasenia, boolean estado, String rol) {
+                   LocalDate fecha_nacimiento, String contrasenia, boolean estado, String rol, String cod_pais) {
         this.nombre_completo = nombre_completo;
         this.dni = dni;
         this.telefono = telefono;
@@ -25,6 +26,8 @@ public class Usuario {
         this.contrasenia = contrasenia;
         this.estado = estado;
         this.rol = rol;
+        this.cod_pais=cod_pais;
+        
     }
     
     public Usuario() {
@@ -32,7 +35,7 @@ public class Usuario {
 
 
     public Usuario(int id, String nombre_completo, String dni, String telefono, String mail,
-                   LocalDate fecha_nacimiento, String contrasenia, boolean estado, String rol) {
+                   LocalDate fecha_nacimiento, String contrasenia, boolean estado, String rol, String cod_pais) {
         this.id = id;
         this.nombre_completo = nombre_completo;
         this.dni = dni;
@@ -42,6 +45,7 @@ public class Usuario {
         this.contrasenia = contrasenia;
         this.estado = estado;
         this.rol = rol;
+        this.cod_pais=cod_pais;
     }
 
     public int getIdUsuario() { return id; }
@@ -53,6 +57,7 @@ public class Usuario {
     public String getContrasenia() { return contrasenia; }
     public boolean isEstado() { return estado; }
     public String getRol() { return rol; }
+    public String getCodPais() { return cod_pais; }
 
     public void setNombreCompleto(String nombre_completo) { this.nombre_completo = nombre_completo; }
     public void setDni(String dni) { this.dni = dni; }
@@ -63,5 +68,6 @@ public class Usuario {
     public void setEstado(boolean estado) { this.estado = estado; }
     public void setRol(String rol) { this.rol = rol; }
     public void setIdUsuario(Integer id) { this.id = id; }
+    public void setCodPais(String cod_pais) { this.cod_pais = cod_pais; }
 
 }

@@ -143,22 +143,28 @@ public class LogicPartido {
         String diaSemana = getDiaNombre(p.getFecha());
         
         for (Horario h : horariosClases) {
-            if (h.getDia().equalsIgnoreCase(diaSemana)) {
+        	if (sinTildes(h.getDia()).equals(sinTildes(diaSemana))) {
                 if (inicioN.isBefore(h.getHoraHasta()) && finN.isAfter(h.getHoraDesde())) {
                     throw new Exception("La cancha seleccionada ya tiene un evento asignado en ese horario");
                 }
             }
         }
     }
+    
+    private String sinTildes(String dia) {
+        if (dia == null) return "";
+        return java.text.Normalizer.normalize(dia, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").trim().toLowerCase();
+    }
 
     private String getDiaNombre(LocalDate fecha) {
         switch (fecha.getDayOfWeek()) {
             case MONDAY:    return "Lunes";
             case TUESDAY:   return "Martes";
-            case WEDNESDAY: return "Miercoles";
+            case WEDNESDAY: return "Miércoles";
             case THURSDAY:  return "Jueves";
             case FRIDAY:    return "Viernes";
-            case SATURDAY:  return "Sabado";
+            case SATURDAY:  return "Sábado";
             case SUNDAY:    return "Domingo";
             default:        return "";
         }

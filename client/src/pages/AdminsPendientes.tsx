@@ -8,11 +8,13 @@ interface Usuario {
     nombreCompleto: string;
     dni: string;
     mail: string;
+	cod_pais: string;
     telefono: string;
 }
 
 const AdminsPendientes = () => {
     const [admins, setAdmins] = useState<Usuario[]>([]);
+	const [errorAprobar, setErrorAprobar] = useState<string | null>(null);
 	const [paginaActual, setPaginaActual] = useState(1);
 	const PAGE_SIZE = 10;
 
@@ -39,8 +41,15 @@ const AdminsPendientes = () => {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: params.toString()
-        }).then(() => cargarAdmins());
-    }
+			}).then(async (res) => {
+			    if (!res.ok) {
+			        const data = await res.json();
+			        setErrorAprobar(data.error || 'No se pudo aprobar el usuario.');
+			    } else {
+			        setErrorAprobar(null);
+			    }
+			    cargarAdmins();
+			});    }
 	
 	const totalPaginas = Math.ceil(
 	        admins.length / PAGE_SIZE
@@ -77,6 +86,7 @@ const AdminsPendientes = () => {
 	            <div className="socios-pendientes-content">
 	                <div className="socios-pendientes-container">
 	                    <h2>Administradores pendientes de aprobación</h2>
+						{errorAprobar && <p style={{ color: '#b91c1c', fontWeight: 600, textAlign: 'center' }}>{errorAprobar}</p>}
 	                    {admins.length === 0 ? (
 	                        <p>No hay administradores pendientes de aprobación.</p>
 	                    ) : (
@@ -97,7 +107,7 @@ const AdminsPendientes = () => {
 	                                            <td>{a.nombreCompleto}</td>
 	                                            <td>{a.dni}</td>
 	                                            <td>{a.mail}</td>
-	                                            <td>{a.telefono}</td>
+	                                            <td>{a.cod_pais} {a.telefono}</td>
 	                                            <td className="acciones-socio">
 	                                                <button
 	                                                    className="btn-aprobar"

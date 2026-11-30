@@ -140,6 +140,7 @@ public class ServletProfesor extends HttpServlet {
                     Profesor p = new Profesor();
                     p.setNombreCompleto(request.getParameter("nombre_completo"));
                     p.setTelefono(request.getParameter("telefono"));
+                    p.setCodPais(request.getParameter("cod_pais"));
                     p.setMail(request.getParameter("mail"));
 
                     logicProfesor.add(p);
@@ -163,6 +164,7 @@ public class ServletProfesor extends HttpServlet {
                     p.setIdProfesor(Integer.parseInt(request.getParameter("id")));
                     p.setNombreCompleto(request.getParameter("nombre_completo"));
                     p.setTelefono(request.getParameter("telefono"));
+                    p.setCodPais(request.getParameter("cod_pais"));
                     p.setMail(request.getParameter("mail"));
 
                     logicProfesor.update(p);

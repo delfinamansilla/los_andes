@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/Registro.css';
 import Navbar from './Navbar';
 import { API_URL } from "../config";
+import { CODIGOS_PAIS } from "../codigosPais";
 
 const Registro: React.FC = () => {
   const [rol, setRol] = useState<'socio' | 'administrador'>('socio');
@@ -14,6 +15,7 @@ const Registro: React.FC = () => {
     mail: '',
     fecha_nacimiento: '',
     contrasenia: '',
+	cod_pais: '',
   });
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,8 +30,7 @@ const Registro: React.FC = () => {
     setIsPasswordVisible((prev) => !prev);
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {    const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
       [name]: value,
@@ -40,12 +41,25 @@ const Registro: React.FC = () => {
     e.preventDefault();
     setError(null);
     setSuccess(null);
+	const { nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia } = formData;
+	    if (![nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia].every(v => v.trim() !== '')) {
+	      setError('Debe completar todos los campos para continuar');
+	      return;
+	    }
+	
+	const mailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	if (!mailRegex.test(formData.mail.trim())) {
+	  setError('El formato del email no es válido.');
+	  return;
+	}
+	
 
     try {
       const params = new URLSearchParams();
       params.append('action', 'registrar');
       params.append('nombre_completo', formData.nombre_completo);
       params.append('dni', formData.dni);
+	  params.append('cod_pais', formData.cod_pais);
       params.append('telefono', formData.telefono);
       params.append('mail', formData.mail);
       params.append('fecha_nacimiento', formData.fecha_nacimiento);
@@ -64,7 +78,9 @@ const Registro: React.FC = () => {
 	    setSuccess('Usuario registrado correctamente. Redirigiendo...');
 	    setTimeout(() => navigate('/login'), 4000);
 	  } else {
-	    setError(`Error al registrar el usuario: ${text}`);
+		let msg = text;
+		try { msg = JSON.parse(text).error || text; } catch {}
+		setError(msg);
 	  }
 
     } catch (err) {
@@ -82,7 +98,7 @@ const Registro: React.FC = () => {
           {error && <p className="error-box">{error}</p>}
           {success && <p className="success-box">{success}</p>}
 
-		  <form onSubmit={handleSubmit} autoComplete="off">
+		  <form onSubmit={handleSubmit} autoComplete="off" noValidate>
 		  
 		  <input style={{ display: 'none' }} type="text" autoComplete="username" />
 		  <input style={{ display: 'none' }} type="password" autoComplete="new-password" />
@@ -105,15 +121,23 @@ const Registro: React.FC = () => {
               onChange={handleInputChange}
               required
             />
-
-            <input
-              type="tel"
-              placeholder="Teléfono"
-              name="telefono"
-              value={formData.telefono}
-              onChange={handleInputChange}
-              required
-            />
+			<div className="telefono-row">
+				<select name="cod_pais" value={formData.cod_pais} onChange={handleInputChange} required>
+				<option value="" disabled>Seleccioná un país</option>
+				{CODIGOS_PAIS.map((c) => (
+				  <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
+				))}
+				</select>
+	
+	            <input
+	              type="tel"
+	              placeholder="Teléfono"
+	              name="telefono"
+	              value={formData.telefono}
+	              onChange={handleInputChange}
+	              required
+	            />
+			</div>
 
             <input
               type="email"

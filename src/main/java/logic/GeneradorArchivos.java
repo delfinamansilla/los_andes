@@ -849,6 +849,12 @@ for (Comparable<?> key : dataset.getKeys()) {
 
         doc.newPage();
         double totalAlquileres = informe.size();
+        int totalAlq = 0, totalClases = 0, totalPartidos = 0;
+        for (InformeOcupacion i : informe) {
+            if ("Clase".equalsIgnoreCase(i.getMotivo())) totalClases++;
+            else if ("Partido".equalsIgnoreCase(i.getMotivo())) totalPartidos++;
+            else totalAlq++;
+        }
 
         int totalCanchas = 0;
         int totalSalones = 0;
@@ -881,8 +887,12 @@ for (Comparable<?> key : dataset.getKeys()) {
         resumen.setSpacingAfter(20);
 
         agregarFila(resumen,
-                "Total alquileres",
+                "Total de usos",    
                 String.valueOf((int) totalAlquileres));
+        
+        agregarFila(resumen, "Alquileres", String.valueOf(totalAlq));
+        agregarFila(resumen, "Clases", String.valueOf(totalClases));
+        agregarFila(resumen, "Partidos", String.valueOf(totalPartidos));
 
         agregarFila(resumen,
                 "Canchas",
@@ -907,7 +917,7 @@ for (Comparable<?> key : dataset.getKeys()) {
         tablaPorc.setWidthPercentage(100);
 
         // Cabecera
-        String[] cabeceras = {"Nombre Recurso", "Cant. Alquileres", "% Ocupación"};
+        String[] cabeceras = {"Nombre recurso", "Cant. usos", "% Ocupación"};
         for (String cab : cabeceras) {
             PdfPCell c = new PdfPCell(new Phrase(cab, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, Color.WHITE)));
             c.setBackgroundColor(COLOR_PRINCIPAL);
@@ -945,13 +955,13 @@ for (Comparable<?> key : dataset.getKeys()) {
         // ------------------------------------
 
         doc.add(new Paragraph("\n"));
-        PdfPTable tabla = new PdfPTable(new float[]{1.2f, 2f, 2f, 1.5f, 2f});
+        PdfPTable tabla = new PdfPTable(new float[]{1.2f, 1.6f, 1.3f, 2.2f, 1.5f, 1.8f});
         tabla.setWidthPercentage(100);
 
         Font fontCabecera = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11, Color.WHITE);
         PdfPCell celdaVerde;
 
-        String[] columnas = {"Tipo", "Recurso", "Usuario", "Fecha", "Horario"};
+        String[] columnas = {"Tipo", "Recurso", "Motivo", "Usuario / Actividad", "Fecha", "Horario"};
 
         for (String nombreColumna : columnas) {
             celdaVerde = new PdfPCell(new Phrase(nombreColumna, fontCabecera));
@@ -972,6 +982,12 @@ for (Comparable<?> key : dataset.getKeys()) {
             addCell(
                     tabla,
                     i.getNombreRecurso(),
+                    new Font(Font.HELVETICA,10)
+            );
+            
+            addCell(
+                    tabla,
+                    i.getMotivo(),
                     new Font(Font.HELVETICA,10)
             );
 
@@ -1014,14 +1030,14 @@ for (Comparable<?> key : dataset.getKeys()) {
 
         // Pasamos los datos al dataset
         for (String recurso : conteo.keySet()) {
-            dataset.addValue(conteo.get(recurso), "Alquileres", recurso);
+            dataset.addValue(conteo.get(recurso), "Usos", recurso);
         }
 
         // Creamos un gráfico de barras HORIZONTALES (se lee mejor para nombres largos)
         JFreeChart chart = ChartFactory.createBarChart(
                 "Uso por Recurso (Canchas/Salones)",
                 "Recurso",
-                "Cantidad de Alquileres",
+                "Cantidad de usos (alquileres, clases y partidos)",
                 dataset,
                 PlotOrientation.HORIZONTAL, // Cambiado a Horizontal
                 false, true, false

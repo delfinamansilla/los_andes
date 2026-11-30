@@ -5,12 +5,14 @@ public class Profesor {
     private String nombre_completo;
     private String telefono;
     private String mail;
+    private String cod_pais;
 
     
-    public Profesor(String nombre_completo, String telefono, String mail) {
+    public Profesor(String nombre_completo, String telefono, String mail, String cod_pais) {
         this.nombre_completo = nombre_completo;
         this.telefono = telefono;
         this.mail = mail;
+        this.cod_pais=cod_pais;
     }
 
     
@@ -18,11 +20,13 @@ public class Profesor {
     }
 
    
-    public Profesor(int id, String nombre_completo, String telefono, String mail) {
+    public Profesor(int id, String nombre_completo, String telefono, String mail, String cod_pais) {
         this.id = id;
         this.nombre_completo = nombre_completo;
         this.telefono = telefono;
         this.mail = mail;
+        this.cod_pais=cod_pais;
+
     }
 
  
@@ -42,6 +46,9 @@ public class Profesor {
         return mail;
     }
 
+    public String getCodPais() {
+        return cod_pais;
+    }
     
     public void setIdProfesor(int id) {
         this.id = id;
@@ -57,5 +64,8 @@ public class Profesor {
 
     public void setMail(String mail) {
         this.mail = mail;
+    }
+    public void setCodPais(String cod_pais) {
+        this.cod_pais = cod_pais;
     }
 }

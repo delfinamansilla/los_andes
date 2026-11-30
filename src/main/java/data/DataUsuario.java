@@ -26,6 +26,7 @@ public class DataUsuario {
 	            u.setNombreCompleto(rs.getString("nombre_completo"));
 	            u.setDni(rs.getString("dni"));
 	            u.setTelefono(rs.getString("telefono"));
+	            u.setCodPais(rs.getString("cod_pais"));
 	            u.setMail(rs.getString("mail"));
 	            
 	            Date fecha = rs.getDate("fecha_nacimiento");
@@ -68,6 +69,7 @@ public class DataUsuario {
                     u.setNombreCompleto(rs.getString("nombre_completo"));
                     u.setDni(rs.getString("dni"));
                     u.setTelefono(rs.getString("telefono"));
+                    u.setCodPais(rs.getString("cod_pais"));
                     u.setMail(rs.getString("mail"));
                     
                     Date fecha = rs.getDate("fecha_nacimiento");
@@ -134,6 +136,7 @@ public class DataUsuario {
                 u.setNombreCompleto(rs.getString("nombre_completo"));
                 u.setDni(rs.getString("dni"));
                 u.setTelefono(rs.getString("telefono"));
+                u.setCodPais(rs.getString("cod_pais"));
                 u.setMail(rs.getString("mail"));
                 
                 Date fecha = rs.getDate("fecha_nacimiento");
@@ -166,8 +169,8 @@ public class DataUsuario {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "INSERT INTO usuario (nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia, estado, rol) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO usuario (nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia, estado, rol, cod_pais) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 PreparedStatement.RETURN_GENERATED_KEYS
             );
             stmt.setString(1, u.getNombreCompleto());
@@ -178,6 +181,7 @@ public class DataUsuario {
             stmt.setString(6, u.getContrasenia());
             stmt.setBoolean(7, u.isEstado());
             stmt.setString(8, u.getRol());
+            stmt.setString(9, u.getCodPais());
 
             stmt.executeUpdate();
 
@@ -205,7 +209,7 @@ public class DataUsuario {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "UPDATE usuario SET nombre_completo=?, dni=?, telefono=?, mail=?, fecha_nacimiento=?, contrasenia=?, estado=?, rol=? " +
+                "UPDATE usuario SET nombre_completo=?, dni=?, telefono=?, mail=?, fecha_nacimiento=?, contrasenia=?, estado=?, rol=?, cod_pais=? " +
                 "WHERE id=?"
             );
             stmt.setString(1, u.getNombreCompleto());
@@ -216,8 +220,8 @@ public class DataUsuario {
             stmt.setString(6, u.getContrasenia());
             stmt.setBoolean(7, u.isEstado());
             stmt.setString(8, u.getRol());
-            stmt.setInt(9, u.getIdUsuario());
-
+            stmt.setString(9, u.getCodPais());
+            stmt.setInt(10, u.getIdUsuario());
             stmt.executeUpdate();
 
         } catch (SQLException e) {
@@ -250,6 +254,7 @@ public class DataUsuario {
                 u.setNombreCompleto(rs.getString("nombre_completo"));
                 u.setDni(rs.getString("dni"));
                 u.setTelefono(rs.getString("telefono"));
+                u.setCodPais(rs.getString("cod_pais"));
                 u.setMail(rs.getString("mail"));
                 
                 Date fecha = rs.getDate("fecha_nacimiento");
@@ -373,6 +378,7 @@ public class DataUsuario {
                 u.setNombreCompleto(rs.getString("nombre_completo"));
                 u.setDni(rs.getString("dni"));
                 u.setTelefono(rs.getString("telefono"));
+                u.setCodPais(rs.getString("cod_pais"));
                 u.setMail(rs.getString("mail"));
 
                 Date fecha = rs.getDate("fecha_nacimiento");
@@ -443,6 +449,7 @@ public class DataUsuario {
                 u.setNombreCompleto(rs.getString("nombre_completo"));
                 u.setDni(rs.getString("dni"));
                 u.setTelefono(rs.getString("telefono"));
+                u.setCodPais(rs.getString("cod_pais"));
                 u.setMail(rs.getString("mail"));
                 Date fecha = rs.getDate("fecha_nacimiento");
                 if (fecha != null) u.setFechaNacimiento(fecha.toLocalDate());

@@ -1,0 +1,59 @@
+.telefono-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.telefono-row select {
+  flex: 0 0 190px;
+  width: 190px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid #466245;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s;
+  background-color: #DDD8CA;
+  color: #20321E;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2320321E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telefono-row select:focus {
+  border-color: #20321E;
+  box-shadow: 0 0 5px rgba(32, 50, 30, 0.5);
+}
+
+/* Cuando todavía no se eligió país, se ve como un placeholder */
+.telefono-row select:invalid {
+  color: rgba(32, 50, 30, 0.6);
+}
+
+.telefono-row select option {
+  background-color: #DDD8CA;
+  color: #20321E;
+}
+
+.telefono-row input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* En celular, uno abajo del otro */
+@media (max-width: 480px) {
+  .telefono-row {
+    flex-direction: column;
+  }
+  .telefono-row select {
+    flex: none;
+    width: 100%;
+  }
+}

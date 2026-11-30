@@ -12,6 +12,7 @@ import {
 interface InformeOcupacionData {
   tipoRecurso: string;
   nombreRecurso: string;
+  motivo: string;
   nombreUsuario: string;
   fecha: string;
   horario: string;
@@ -61,7 +62,7 @@ export default function InformeOcupacion() {
         setLoading(false);
         // Validar si la respuesta viene vacía
         if (data.length === 0) {
-          abrirModal("Información", "No se encontraron alquileres registrados en el período seleccionado.");
+          abrirModal("Información", "No se encontraron alquileres, clases ni partidos en el período seleccionado.");
         }
       })
       .catch((err) => {
@@ -87,7 +88,7 @@ export default function InformeOcupacion() {
 	if (datos.length === 0) {
 	      abrirModal(
 	        "Información", 
-	        "No existen alquileres registrados en el período seleccionado para generar el documento."
+	        "No existen alquileres, clases ni partidos en el período seleccionado para generar el documento."
 	      );
 	      return;
 	    }
@@ -128,7 +129,7 @@ export default function InformeOcupacion() {
       <div className="contenido-ocupacion">
         <div className="bienvenida-header">
           <h2>Informe de Ocupación</h2>
-          <p>Seguimiento de alquileres de canchas y salones del club.</p>
+          <p>Ocupación de canchas y salones: alquileres, clases y partidos.</p>
         </div>
 
         <div className="seccion-card">
@@ -167,7 +168,7 @@ export default function InformeOcupacion() {
           </div>
 
           <div className="total-card">
-            Total de Alquileres: {datos.length}
+            Total de usos: {datos.length} (Alquileres: {datos.filter(d => d.motivo === "Alquiler").length} · Clases: {datos.filter(d => d.motivo === "Clase").length} · Partidos: {datos.filter(d => d.motivo === "Partido").length})
           </div>
 		  {datos.length > 0 && (
 		              <div className="graficos-container">
@@ -212,19 +213,21 @@ export default function InformeOcupacion() {
               <tr>
                 <th>Tipo</th>
                 <th>Recurso</th>
-                <th>Usuario</th>
+				<th>Motivo</th>
+				<th>Usuario / Actividad</th>
                 <th>Fecha</th>
                 <th>Horario</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={5}>Cargando...</td></tr>
+                <tr><td colSpan={6}>Cargando...</td></tr>
               ) : (
                 datos.map((d, i) => (
                   <tr key={i}>
                     <td>{d.tipoRecurso}</td>
                     <td>{d.nombreRecurso}</td>
+					<td>{d.motivo}</td>
                     <td>{d.nombreUsuario}</td>
                     <td>{d.fecha}</td>
                     <td>{d.horario}</td>

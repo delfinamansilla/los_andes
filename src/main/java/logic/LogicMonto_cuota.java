@@ -89,7 +89,7 @@ public class LogicMonto_cuota {
         }
 
         if (mc.getMonto() <= 0) {
-            throw new Exception("El monto debe ser mayor que cero.");
+            throw new Exception("El monto debe ser mayor a cero.");
         }
 
         if (mc.getId_cuota() <= 0) {

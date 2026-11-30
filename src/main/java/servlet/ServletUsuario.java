@@ -252,6 +252,7 @@ public class ServletUsuario extends HttpServlet {
                     nuevo.setNombreCompleto(request.getParameter("nombre_completo"));
                     nuevo.setDni(request.getParameter("dni"));
                     nuevo.setTelefono(request.getParameter("telefono"));
+                    nuevo.setCodPais(request.getParameter("cod_pais"));
                     nuevo.setMail(request.getParameter("mail"));
                     nuevo.setContrasenia(request.getParameter("contrasenia"));
                     nuevo.setRol(request.getParameter("rol"));
@@ -286,11 +287,15 @@ public class ServletUsuario extends HttpServlet {
 	                case "aprobar": {
 
 	                    int id = Integer.parseInt(request.getParameter("id"));
-	                    logicUsuario.aprobarSocio(id);
-
 	                    response.setContentType("application/json");
 	                    response.setCharacterEncoding("UTF-8");
-	                    response.getWriter().write("{\"message\":\"Socio aprobado correctamente\"}");
+	                    try {
+	                        logicUsuario.aprobarSocio(id);
+	                        response.getWriter().write("{\"message\":\"Socio aprobado correctamente\"}");
+	                    } catch (Exception e) {
+	                        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+	                        response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+	                    }
 
 	                    break;
 	                }
@@ -301,6 +306,7 @@ public class ServletUsuario extends HttpServlet {
 	                    u.setNombreCompleto(request.getParameter("nombre_completo"));
 	                    u.setDni(request.getParameter("dni"));
 	                    u.setTelefono(request.getParameter("telefono"));
+	                    u.setCodPais(request.getParameter("cod_pais"));
 	                    u.setMail(request.getParameter("mail"));
 	                    u.setContrasenia(request.getParameter("contrasenia"));
 	                    u.setRol(request.getParameter("rol"));
@@ -320,6 +326,7 @@ public class ServletUsuario extends HttpServlet {
 	                            ",\"nombre_completo\":\"" + u.getNombreCompleto() + "\"" +
 	                            ",\"mail\":\"" + u.getMail() + "\"" +
 	                            ",\"telefono\":\"" + u.getTelefono() + "\"" +
+	                            ",\"cod_pais\":\"" + u.getCodPais() + "\"" +
 	                            ",\"rol\":\"" + u.getRol() + "\"" +
 	                            "}");
 	                    } catch (Exception e) {

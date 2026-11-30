@@ -5,7 +5,7 @@ import NavbarSocio from './NavbarSocio';
 import Footer from './Footer';
 import '../styles/MiCuenta.css';
 import { API_URL } from "../config";
-
+import { CODIGOS_PAIS } from "../codigosPais";
 
 const MiCuenta: React.FC = () => {
   const navigate = useNavigate();
@@ -13,6 +13,7 @@ const MiCuenta: React.FC = () => {
 
   const [nombreCompleto, setNombreCompleto] = useState('');
   const [dni, setDni] = useState('');
+  const [codPais, setCodPais] = useState('');
   const [telefono, setTelefono] = useState('');
   const [mail, setMail] = useState('');
   const [fechaNacimiento, setFechaNacimiento] = useState('');
@@ -33,6 +34,7 @@ const MiCuenta: React.FC = () => {
       setUsuario(usr);
       setNombreCompleto(usr.nombre_completo || '');
       setDni(usr.dni || '');
+	  setCodPais(usr.cod_pais || '');
       setTelefono(usr.telefono || '');
       setMail(usr.mail || '');
       setFechaNacimiento(usr.fecha_nacimiento || '');
@@ -48,6 +50,7 @@ const MiCuenta: React.FC = () => {
     params.append('id', usuario.id);
     params.append('nombre_completo', nombreCompleto);
     params.append('dni', dni);
+	params.append('cod_pais', codPais);
     params.append('telefono', telefono);
     params.append('mail', mail);
     params.append('contrasenia', usuario.contrasenia); 
@@ -64,7 +67,7 @@ const MiCuenta: React.FC = () => {
 
       if (res.ok) {
         setMensajeExito('Datos actualizados correctamente');
-        const updatedUser = { ...usuario, nombre_completo: nombreCompleto, dni, telefono, mail, fecha_nacimiento: fechaNacimiento };
+        const updatedUser = { ...usuario, nombre_completo: nombreCompleto, dni, cod_pais: codPais, telefono, mail, fecha_nacimiento: fechaNacimiento };
         localStorage.setItem('usuario', JSON.stringify(updatedUser));
         setUsuario(updatedUser);
         setTimeout(() => setMensajeExito(''), 3000);
@@ -94,6 +97,7 @@ const MiCuenta: React.FC = () => {
       params.append('id', usuario.id);
       params.append('nombre_completo', nombreCompleto);
       params.append('dni', dni);
+	  params.append('cod_pais', codPais);
       params.append('telefono', telefono);
       params.append('mail', mail);
       params.append('contrasenia', nuevaContraseña);
@@ -145,8 +149,17 @@ const MiCuenta: React.FC = () => {
               <label>DNI:</label>
               <input value={dni} onChange={(e) => setDni(e.target.value)} />
               <label>Teléfono:</label>
-              <input value={telefono} onChange={(e) => setTelefono(e.target.value)} />
-              <label>Email:</label>
+			  
+			  <div className="telefono-row">
+				  <select value={codPais} onChange={(e) => setCodPais(e.target.value)}>
+				  <option value="" disabled>Seleccioná un país</option>
+				  {CODIGOS_PAIS.map((c) => (
+				    <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
+				  ))}
+				  </select>
+				  <input type="tel" placeholder="Sin código de país" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+			  </div>              
+			  <label>Email:</label>
               <input type="email" value={mail} onChange={(e) => setMail(e.target.value)} />
               <label>Fecha de Nacimiento:</label>
               <input type="date" value={fechaNacimiento} onChange={(e) => setFechaNacimiento(e.target.value)} />

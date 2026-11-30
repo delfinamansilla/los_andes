@@ -55,12 +55,15 @@ public class LogicProfesor {
         if (!p.getNombreCompleto().matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$")) {
             throw new Exception("El nombre no puede contener números ni caracteres especiales.");
         }
+        if (p.getCodPais() == null || !p.getCodPais().matches("\\+\\d{1,3}")) {
+            throw new Exception("El código de país no es válido (ej: +54).");
+        }
 
         if (p.getTelefono() == null || p.getTelefono().trim().isEmpty()) {
             throw new Exception("El teléfono no puede estar vacío.");
         }
-        if (!p.getTelefono().matches("\\d{8,15}")) {
-            throw new Exception("El teléfono debe contener solo números y tener entre 8 y 15 dígitos.");
+        if (!p.getTelefono().matches("\\d{6,14}")) {
+            throw new Exception("El teléfono debe contener solo números (entre 6 y 14 dígitos), sin el código de país.");
         }
 
         if (p.getMail() == null || p.getMail().trim().isEmpty()) {
