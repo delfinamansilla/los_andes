@@ -8,11 +8,6 @@ import java.util.Properties;
 
 public class AppConfig {
 
-    private static final String FRONTEND_URL =
-        System.getenv().getOrDefault(
-            "FRONTEND_URL",
-            "https://thin-dream-majority-performed.trycloudflare.com"
-        );
 
     private static final String BACKEND_URL =
         System.getenv().getOrDefault(
@@ -21,9 +16,12 @@ public class AppConfig {
         );
 
     public static String getFrontendUrl() {
-        return FRONTEND_URL;
+        String env = System.getenv("FRONTEND_URL");
+        if (env != null && !env.isEmpty()) return env;
+        String prop = leerPropiedad("FRONTEND_URL");
+        return (prop != null && !prop.isEmpty()) ? prop.trim() : "http://localhost:3000";
     }
-
+    
     public static String getBackendUrl() {
         return BACKEND_URL;
     }
@@ -32,11 +30,15 @@ public class AppConfig {
         String env = System.getenv("MP_ACCESS_TOKEN");
         if (env != null && !env.isEmpty()) return env;
 
+        return leerPropiedad("MP_ACCESS_TOKEN");
+    }
+
+    private static String leerPropiedad(String clave) {
         Path archivo = Paths.get(System.getProperty("user.home"), "los_andes.properties");
         try (InputStream in = Files.newInputStream(archivo)) {
             Properties props = new Properties();
             props.load(in);
-            return props.getProperty("MP_ACCESS_TOKEN");
+            return props.getProperty(clave);
         } catch (IOException e) {
             System.err.println("No se pudo leer " + archivo + ": " + e.getMessage());
             return null;

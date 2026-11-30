@@ -143,6 +143,12 @@ public class ServletPagoCuota extends HttpServlet {
                 int idUsuario = Integer.parseInt(request.getParameter("id_usuario"));
                 double monto = Double.parseDouble(request.getParameter("monto"));
 
+                if (new data.DataPagoCuota().getByCuotaIdAndUsuarioId(idCuota, idUsuario) != null) {
+                    response.setStatus(400);
+                    response.getWriter().write("{\"error\":\"Esta cuota ya ha sido pagada previamente.\"}");
+                    return;
+                }
+                
                 String periodoFormateado = formatearPeriodo(nroCuota);
                 JsonObject preferenceRequest = new JsonObject();
                 
