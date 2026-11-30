@@ -195,8 +195,8 @@ public class ServletHorario extends HttpServlet {
             response.getWriter().write("{\"error\":\"Uno de los parámetros numéricos no es válido.\"}");
         } catch (Exception e) {
             e.printStackTrace();
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("{\"error\":\"Error al procesar el horario: " + e.getMessage() + "\"}");
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
         }
     }
 }

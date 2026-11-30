@@ -158,8 +158,7 @@ const ActividadDetalle: React.FC = () => {
     if (!actividad) return;
     try {
       const res = await fetch(
-        `${API_URL}/actividad?action=eliminar&id=${actividad.id}`,
-        { method: "GET", credentials: "include" }
+        `${API_URL}/actividad?action=eliminar&id=${actividad.id}&format=json`
       );
       const text = await res.text();
       const data = JSON.parse(text);
@@ -190,7 +189,7 @@ const ActividadDetalle: React.FC = () => {
     };
 
   return (
-    <div>
+    <div className="actividad-detalle-page">
       <NavbarAdmin />
       <div className="page-container">
         {loading && <p>Cargando detalles...</p>}
@@ -266,11 +265,14 @@ const ActividadDetalle: React.FC = () => {
         )}
       </div>
 	  {modalAbierto && (
-	    <Modal
-	      mensaje={modalMensaje}
-	      onCancelar={() => setModalAbierto(false)}
-	      onConfirmar={modalAccion || (() => setModalAbierto(false))}
-	    />
+		<Modal
+		  titulo={modalAccion ? "Confirmar acción" : "Información"}
+		  mensaje={modalMensaje}
+		  textoConfirmar={modalAccion ? "Confirmar" : "Aceptar"}
+		  onCancelar={() => setModalAbierto(false)}
+		  onConfirmar={modalAccion || (() => setModalAbierto(false))}
+		  mostrarCancelar={!!modalAccion}
+		/>
 	  )}
     </div>
   );

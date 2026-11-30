@@ -35,16 +35,21 @@ public class LogicProfesor {
     }
 
   
-    public void delete(int id) {
-        if (id > 0) {
-            dp.delete(id);
+    public void delete(int id) throws Exception {
+        if (id <= 0) return;
+        boolean tieneActividades = new data.DataActividad().getAll().stream()
+                .anyMatch(a -> a.getIdProfesor() == id);
+        if (tieneActividades) {
+            throw new Exception("No se puede eliminar el profesor porque tiene actividades asignadas.");
         }
+        dp.delete(id);
     }
 
  
     public Profesor getOne(int id) {
         return dp.getOne(id);
     }
+    
 
   
     private void validarProfesor(Profesor p) throws Exception {
@@ -54,6 +59,12 @@ public class LogicProfesor {
         }
         if (!p.getNombreCompleto().matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$")) {
             throw new Exception("El nombre no puede contener números ni caracteres especiales.");
+        }
+        if (p.getDni() == null || p.getDni().trim().isEmpty()) {
+            throw new Exception("El DNI no puede estar vacío.");
+        }
+        if (!p.getDni().matches("\\d{7,8}")) {
+            throw new Exception("El DNI debe contener entre 7 y 8 dígitos numéricos.");
         }
         if (p.getCodPais() == null || !p.getCodPais().matches("\\+\\d{1,3}")) {
             throw new Exception("El código de país no es válido (ej: +54).");
@@ -79,11 +90,12 @@ public class LogicProfesor {
 
         LinkedList<Profesor> profesores = dp.getAll();
         for (Profesor existente : profesores) {
-            if (existente.getMail().equalsIgnoreCase(p.getMail()) &&
-                existente.getIdProfesor() != p.getIdProfesor()) {
-                throw new Exception("Ya existe un profesor con el mismo email.");
-            }
+            if (existente.getDni() != null && existente.getDni().equals(p.getDni()) &&
+                    existente.getIdProfesor() != p.getIdProfesor()) {
+                    throw new Exception("Ya existe un profesor con el mismo DNI.");
+                }
         }
+        
         
 
     }

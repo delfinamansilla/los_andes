@@ -137,7 +137,7 @@ public class ServletActividad extends HttpServlet {
             if ("json".equalsIgnoreCase(format)) {
                 response.setContentType("application/json;charset=UTF-8");
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-                response.getWriter().write("{\"error\":\"Error al procesar: " + e.getMessage() + "\"}");
+                response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
             } else {
                 request.setAttribute("error", "Error al procesar: " + e.getMessage());
                 request.getRequestDispatcher("error.jsp").forward(request, response);
@@ -211,8 +211,8 @@ public class ServletActividad extends HttpServlet {
             response.getWriter().write("{\"error\":\"Uno de los parámetros numéricos no es válido.\"}");
         } catch (Exception e) {
             e.printStackTrace();
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            response.getWriter().write("{\"error\":\"Error al procesar la actividad: " + e.getMessage() + "\"}");
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
         }
     }
 

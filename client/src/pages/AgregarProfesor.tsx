@@ -7,6 +7,7 @@ import { CODIGOS_PAIS } from "../codigosPais";
 
 const AgregarProfesor: React.FC = () => {
   const [nombreCompleto, setNombreCompleto] = useState('');
+  const [dni, setDni] = useState('');
   const [codPais, setCodPais] = useState('');
   const [telefono, setTelefono] = useState('');
   const [mail, setMail] = useState('');
@@ -18,7 +19,7 @@ const AgregarProfesor: React.FC = () => {
     e.preventDefault();
     setError(null);
     setSuccess(null);
-	if (!nombreCompleto || !codPais || !telefono || !mail) {
+	if (!nombreCompleto || !dni || !codPais || !telefono || !mail) {
       setError('❌ Todos los campos son obligatorios.');
       return;
     }
@@ -28,6 +29,7 @@ const AgregarProfesor: React.FC = () => {
       const params = new URLSearchParams();
       params.append('action', 'agregar');
       params.append('nombre_completo', nombreCompleto);
+	  params.append('dni', dni.trim());
 	  params.append('cod_pais', codPais);
       params.append('telefono', telefono);
       params.append('mail', mail);
@@ -48,6 +50,7 @@ const AgregarProfesor: React.FC = () => {
         setSuccess('¡Profesor agregado exitosamente!');
 
         setNombreCompleto('');
+		setDni('');
 		setCodPais('');
         setTelefono('');
         setMail('');
@@ -73,7 +76,7 @@ const AgregarProfesor: React.FC = () => {
         <h2>Agregar Nuevo Profesor</h2>
         <p>Complete los datos para registrar un nuevo profesor en el sistema.</p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <label htmlFor="nombreCompleto">Nombre Completo</label>
             <input
@@ -85,40 +88,38 @@ const AgregarProfesor: React.FC = () => {
               onChange={(e) => setNombreCompleto(e.target.value)}
             />
           </div>
+		  <div className="form-group">
+		    <label htmlFor="dni">DNI</label>
+		    <input
+		      id="dni"
+		      type="text"
+		      className="inp"
+		      placeholder="Ej: 30123456"
+		      value={dni}
+		      onChange={(e) => setDni(e.target.value)}
+		    />
+		  </div>
 
-          <div className="form-group">
-            <label htmlFor="telefono">Teléfono</label>
-			<div className="telefono-row">
-			  <select id="cod_pais" value={codPais} onChange={(e) => setCodPais(e.target.value)} required>
-			    <option value="" disabled>País</option>
-			    {CODIGOS_PAIS.map((c) => (
-			      <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
-			    ))}
-			  </select>
-			  <input
-			    id="telefono"
-			    type="tel"
-			    className="inp"
-			    placeholder="Ej: 93415061823"
-			    value={telefono}
-			    onChange={(e) => setTelefono(e.target.value)}
-			  />
-			</div>
-			<select id="cod_pais" className="inp" value={codPais} onChange={(e) => setCodPais(e.target.value)}>
-			<option value="" disabled>Seleccioná un país</option>
-			{CODIGOS_PAIS.map((c) => (
-			  <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
-			))}
-			</select>
-            <input
-              id="telefono"
-              type="tel"
-              className="inp"
-              placeholder="Ej: 93415061823 (sin código de país)"
-              value={telefono}
-              onChange={(e) => setTelefono(e.target.value)}
-            />
-          </div>
+		  
+		  <div className="form-group">
+		    <label htmlFor="telefono">Teléfono</label>
+		    <div className="telefono-row">
+		      <select id="cod_pais" value={codPais} onChange={(e) => setCodPais(e.target.value)}>
+		        <option value="" disabled>País</option>
+		        {CODIGOS_PAIS.map((c) => (
+		          <option key={c.pais} value={c.codigo}>{c.pais} ({c.codigo})</option>
+		        ))}
+		      </select>
+		      <input
+		        id="telefono"
+		        type="tel"
+		        className="inp"
+		        placeholder="Ej: 3415061823 (sin código de país)"
+		        value={telefono}
+		        onChange={(e) => setTelefono(e.target.value)}
+		      />
+		    </div>
+		  </div>
 
           <div className="form-group">
             <label htmlFor="mail">Email</label>

@@ -142,6 +142,7 @@ public class ServletProfesor extends HttpServlet {
                     p.setTelefono(request.getParameter("telefono"));
                     p.setCodPais(request.getParameter("cod_pais"));
                     p.setMail(request.getParameter("mail"));
+                    p.setDni(request.getParameter("dni"));
 
                     logicProfesor.add(p);
                     
@@ -166,6 +167,7 @@ public class ServletProfesor extends HttpServlet {
                     p.setTelefono(request.getParameter("telefono"));
                     p.setCodPais(request.getParameter("cod_pais"));
                     p.setMail(request.getParameter("mail"));
+                    p.setDni(request.getParameter("dni"));
 
                     logicProfesor.update(p);
 

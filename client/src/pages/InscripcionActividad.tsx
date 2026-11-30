@@ -21,6 +21,7 @@ interface Actividad {
   dia?: string;
   hora_desde?: string;
   hora_hasta?: string;
+  horarios?: string[];
 }
 
 const InscripcionActividad: React.FC = () => {
@@ -46,14 +47,31 @@ const InscripcionActividad: React.FC = () => {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Error del servidor: ${res.status}`);
-      const data: Actividad[] = await res.json();
-      setActividades(data);
+	  const data: Actividad[] = await res.json();
+
+	  const agrupadas = new Map<number, Actividad>();
+	  for (const a of data) {
+	    const h = a.dia && a.hora_desde && a.hora_hasta
+	      ? `${a.dia} ${a.hora_desde} - ${a.hora_hasta}`
+	      : null;
+	    const existente = agrupadas.get(a.id);
+	    if (existente) {
+	      if (h) existente.horarios!.push(h);
+	    } else {
+	      agrupadas.set(a.id, { ...a, horarios: h ? [h] : [] });
+	    }
+	  }
+	  setActividades(Array.from(agrupadas.values()));
     } catch (err: any) {
       console.error('💥 Error en el fetch:', err);
       setError('No se pudieron cargar las actividades.');
     } finally {
       setLoading(false);
     }
+  };
+  const formatearFecha = (s: string) => {
+    const [y, m, d] = s.slice(0, 10).split('-');
+    return `${Number(d)}/${Number(m)}/${y}`;
   };
 
   const handleInscribir = (actividad: Actividad) => {
@@ -73,7 +91,8 @@ const InscripcionActividad: React.FC = () => {
     }
 
     try {
-      const fechaHoy = new Date().toISOString().split('T')[0];
+	  const hoy = new Date();
+	  const fechaHoy = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
       const url = `${API_URL}/inscripcion?action=crear&fecha_inscripcion=${fechaHoy}&id_usuario=${usuario.id}&id_actividad=${actividadAInscribir.id}`;
       
       const res = await fetch(url, { method: 'POST' });
@@ -138,14 +157,14 @@ const InscripcionActividad: React.FC = () => {
                     <td data-label="Descripción">{a.descripcion}</td>
                     <td data-label="Profesor">{a.profesor_nombre || 'Sin asignar'}</td>
                     <td data-label="Cancha">{a.cancha_descripcion || 'Sin asignar'}</td>
-                    <td data-label="Horario">
-                      {a.dia && a.hora_desde && a.hora_hasta
-                        ? `${a.dia} ${a.hora_desde} - ${a.hora_hasta}`
-                        : 'Sin horario'}
-                    </td>
+					<td data-label="Horario">
+					  {a.horarios && a.horarios.length > 0
+					    ? a.horarios.map((h, i) => <div key={i}>{h}</div>)
+					    : 'Sin horario'}
+					</td>
                     <td data-label="Período Inscripción">
                       {a.inscripcion_desde && a.inscripcion_hasta
-                        ? `${new Date(a.inscripcion_desde).toLocaleDateString()} - ${new Date(a.inscripcion_hasta).toLocaleDateString()}`
+                        ? `${formatearFecha(a.inscripcion_desde)} - ${formatearFecha(a.inscripcion_hasta)}`
                         : 'Sin período'}
                     </td>
                     <td data-label="Lugares Disponibles">{a.cupo_restante}</td> 

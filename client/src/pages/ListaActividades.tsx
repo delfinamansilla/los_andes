@@ -64,7 +64,7 @@ const ListaActividades: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="lista-actividades-page">
       <NavbarAdmin />
 
       <div className="page-container">

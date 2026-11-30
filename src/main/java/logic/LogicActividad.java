@@ -48,6 +48,18 @@ public class LogicActividad {
     }
 
     public void delete(int id) throws Exception {
+        if (!new data.DataInscripcion().getByActividad(id).isEmpty()) {
+            throw new Exception("No se puede eliminar la actividad porque tiene socios inscriptos.");
+        }
+        boolean tienePartidos = new data.DataPartido().getAll().stream()
+                .anyMatch(p -> p.getId_actividad() == id);
+        if (tienePartidos) {
+            throw new Exception("No se puede eliminar la actividad porque tiene partidos registrados.");
+        }
+        data.DataHorario dh = new data.DataHorario();
+        for (entities.Horario h : dh.getByActividad(id)) {
+            dh.delete(h.getId());
+        }
         dataActividad.delete(id);
     }
 
