@@ -19,7 +19,13 @@ public class LogicPrereservaCancha {
 	        LocalTime desde,
 	        LocalTime hasta
 	) throws Exception {
-
+		for (entities.Alquiler_cancha alq : new data.DataAlquiler_cancha().getAlquileresByCancha(idCancha)) {
+	        if (alq.getFechaAlquiler().equals(fecha)
+	                && desde.isBefore(alq.getHoraHasta())
+	                && hasta.isAfter(alq.getHoraDesde())) {
+	            throw new Exception("La cancha ya está alquilada en ese horario.");
+	        }
+	    }
 	    PrereservaCancha p = new PrereservaCancha();
 
 	    p.setIdUsuario(idUsuario);

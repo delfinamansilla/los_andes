@@ -16,7 +16,11 @@ public class LogicPreReserva {
                                       LocalDate fecha,
                                       LocalTime desde,
                                       LocalTime hasta) throws Exception {
-
+    	for (entities.Alquiler_salon alq : new data.DataAlquiler_salon().getBySalonYFecha(idSalon, fecha)) {
+            if (desde.isBefore(alq.getHoraHasta()) && hasta.isAfter(alq.getHoraDesde())) {
+                throw new Exception("El horario ya no está disponible");
+            }
+        }
         PreReserva p = new PreReserva();
 
         p.setIdUsuario(idUsuario);

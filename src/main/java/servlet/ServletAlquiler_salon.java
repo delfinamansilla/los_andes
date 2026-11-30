@@ -181,6 +181,30 @@ public class ServletAlquiler_salon extends HttpServlet {
                     resp.getWriter().write(gson.toJson(reservas));
                     break;
                 }
+                case "mis_pendientes": {
+                    int idUser = Integer.parseInt(req.getParameter("idUsuario"));
+                    com.google.gson.JsonArray arr = new com.google.gson.JsonArray();
+                    for (entities.PreReserva p : new data.DataPreReserva().getPendientesByUsuario(idUser)) {
+                        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+                        o.addProperty("id", p.getId());
+                        o.addProperty("idSalon", p.getIdSalon());
+                        o.addProperty("idUsuario", p.getIdUsuario());
+                        o.addProperty("fecha", p.getFecha().toString());
+                        o.addProperty("horaDesde", p.getHoraDesde().toString());
+                        o.addProperty("horaHasta", p.getHoraHasta().toString());
+                        arr.add(o);
+                    }
+                    resp.getWriter().write(arr.toString());
+                    break;
+                }
+
+                case "eliminar_pendiente": {
+                    int id = Integer.parseInt(req.getParameter("id"));
+                    int idUser = Integer.parseInt(req.getParameter("idUsuario"));
+                    new data.DataPreReserva().deleteByIdAndUsuario(id, idUser);
+                    resp.getWriter().write("{\"ok\":true}");
+                    break;
+                }
 
                 case "buscar": {
                     int id = Integer.parseInt(req.getParameter("id"));
@@ -267,6 +291,7 @@ public class ServletAlquiler_salon extends HttpServlet {
                     String estiloCss = "<style>body{font-family:sans-serif;background:#20321E;color:white;display:flex;justify-content:center;align-items:center;height:100vh}.card{background:#DDD8CA;padding:40px;border-radius:10px;color:#333;text-align:center}.btn{background:#466245;color:white;padding:10px 20px;text-decoration:none;border-radius:5px;display:inline-block;margin-top:10px}</style>";
 
                     if (pr == null || pr.getExpiracion().isBefore(LocalDateTime.now())) {
+                        if (pr != null) logicPre.eliminarPorToken(token);
                     	resp.getWriter().write("<html><head>" + estiloCss + "</head><body>"
                     	        + "<div class='card'><h1>El enlace ha expirado</h1>"
                     	        + "<a href='" + AppConfig.getFrontendUrl() + "' class='btn'>Volver al Inicio</a>" // Cambio aquí
@@ -281,7 +306,16 @@ public class ServletAlquiler_salon extends HttpServlet {
                     a.setHoraDesde(pr.getHoraDesde());
                     a.setHoraHasta(pr.getHoraHasta());
                     
-                    logic.add(a);
+                    try {
+                        logic.add(a);
+                    } catch (Exception ex) {
+                        logicPre.eliminarPorToken(token);
+                        resp.getWriter().write("<html><head>" + estiloCss + "</head><body>"
+                            + "<div class='card'><h1>" + ex.getMessage() + "</h1>"
+                            + "<a href='" + AppConfig.getFrontendUrl() + "/salones' class='btn'>Volver a Salones</a>"
+                            + "</div></body></html>");
+                        return;
+                    }
 
                     Usuario u = null;
                     try {

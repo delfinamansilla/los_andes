@@ -15,6 +15,7 @@ interface Usuario{
 const SociosPendientes = () =>{
 
     const [socios,setSocios]=useState<Usuario[]>([]);
+	const [errorAprobar, setErrorAprobar] = useState<string | null>(null);
 	const [paginaActual, setPaginaActual] = useState(1);
 	    const PAGE_SIZE = 10;
 
@@ -53,8 +54,14 @@ const SociosPendientes = () =>{
             },
             body:params.toString()
         })
-        .then(()=>{
-            cargarSocios();
+        .then(async (res)=>{
+			if (!res.ok) {
+			                const data = await res.json();
+			                setErrorAprobar(data.error || 'No se pudo aprobar el usuario.');
+			            } else {
+			                setErrorAprobar(null);
+			            }
+			            cargarSocios();
         });
 
     }
@@ -95,6 +102,7 @@ const SociosPendientes = () =>{
 	            <div className="socios-pendientes-content">
 	                <div className="socios-pendientes-container">
 	                    <h2>Socios pendientes de aprobación</h2>
+						{errorAprobar && <p style={{ color: '#b91c1c', fontWeight: 600, textAlign: 'center' }}>{errorAprobar}</p>}
 	                    {socios.length === 0 ? (
 	                        <p>No hay socios pendientes de aprobación.</p>
 	                    ) : (

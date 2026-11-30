@@ -41,6 +41,18 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectEle
     e.preventDefault();
     setError(null);
     setSuccess(null);
+	const { nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia } = formData;
+	    if (![nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia].every(v => v.trim() !== '')) {
+	      setError('Debe completar todos los campos para continuar');
+	      return;
+	    }
+	
+	const mailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	if (!mailRegex.test(formData.mail.trim())) {
+	  setError('El formato del email no es válido.');
+	  return;
+	}
+	
 
     try {
       const params = new URLSearchParams();
@@ -66,7 +78,9 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectEle
 	    setSuccess('Usuario registrado correctamente. Redirigiendo...');
 	    setTimeout(() => navigate('/login'), 4000);
 	  } else {
-	    setError(`Error al registrar el usuario: ${text}`);
+		let msg = text;
+		try { msg = JSON.parse(text).error || text; } catch {}
+		setError(msg);
 	  }
 
     } catch (err) {
@@ -84,7 +98,7 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectEle
           {error && <p className="error-box">{error}</p>}
           {success && <p className="success-box">{success}</p>}
 
-		  <form onSubmit={handleSubmit} autoComplete="off">
+		  <form onSubmit={handleSubmit} autoComplete="off" noValidate>
 		  
 		  <input style={{ display: 'none' }} type="text" autoComplete="username" />
 		  <input style={{ display: 'none' }} type="password" autoComplete="new-password" />

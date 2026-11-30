@@ -287,11 +287,15 @@ public class ServletUsuario extends HttpServlet {
 	                case "aprobar": {
 
 	                    int id = Integer.parseInt(request.getParameter("id"));
-	                    logicUsuario.aprobarSocio(id);
-
 	                    response.setContentType("application/json");
 	                    response.setCharacterEncoding("UTF-8");
-	                    response.getWriter().write("{\"message\":\"Socio aprobado correctamente\"}");
+	                    try {
+	                        logicUsuario.aprobarSocio(id);
+	                        response.getWriter().write("{\"message\":\"Socio aprobado correctamente\"}");
+	                    } catch (Exception e) {
+	                        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+	                        response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+	                    }
 
 	                    break;
 	                }

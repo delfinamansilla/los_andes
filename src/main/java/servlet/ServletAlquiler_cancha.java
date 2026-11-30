@@ -193,6 +193,30 @@ public class ServletAlquiler_cancha extends HttpServlet {
                     resp.getWriter().write(gson.toJson(reservas));
                     break;
                 }
+                case "mis_pendientes": {
+                    int idUser = Integer.parseInt(req.getParameter("idUsuario"));
+                    com.google.gson.JsonArray arr = new com.google.gson.JsonArray();
+                    for (entities.PrereservaCancha p : new data.DataPrereservaCancha().getPendientesByUsuario(idUser)) {
+                        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+                        o.addProperty("id", p.getId());
+                        o.addProperty("id_cancha", p.getIdCancha());
+                        o.addProperty("id_usuario", p.getIdUsuario());
+                        o.addProperty("fecha_alquiler", p.getFecha().toString());
+                        o.addProperty("hora_desde", p.getHoraDesde().toString());
+                        o.addProperty("hora_hasta", p.getHoraHasta().toString());
+                        arr.add(o);
+                    }
+                    resp.getWriter().write(arr.toString());
+                    break;
+                }
+
+                case "eliminar_pendiente": {
+                    int id = Integer.parseInt(req.getParameter("id"));
+                    int idUser = Integer.parseInt(req.getParameter("idUsuario"));
+                    new data.DataPrereservaCancha().deleteByIdAndUsuario(id, idUser);
+                    resp.getWriter().write("{\"ok\":true}");
+                    break;
+                }
 
 
                 case "buscar": {
@@ -309,8 +333,9 @@ public class ServletAlquiler_cancha extends HttpServlet {
                     String estiloCss = "<style>body{font-family:sans-serif;background:#20321E;color:white;display:flex;justify-content:center;align-items:center;height:100vh}.card{background:#DDD8CA;padding:40px;border-radius:10px;color:#333;text-align:center}.btn{background:#466245;color:white;padding:10px 20px;text-decoration:none;border-radius:5px;display:inline-block;margin-top:10px}</style>";
 
                     if (pr == null || pr.getExpiracion().isBefore(LocalDateTime.now())) {
+                        if (pr != null) logicPre.eliminarPorToken(token);
                         resp.getWriter().write("<html><head>" + estiloCss + "</head><body>"
-                            + "<div class='card'><h1>Enlace inválido o expirado</h1>"
+                            + "<div class='card'><h1>El enlace ha expirado</h1>"
                             + "<a href='" + AppConfig.getFrontendUrl() + "' class='btn'>Volver al Inicio</a>" // Cambio aquí
                             + "</div></body></html>");
                         return;
@@ -324,7 +349,16 @@ public class ServletAlquiler_cancha extends HttpServlet {
                     a.setHoraDesde(pr.getHoraDesde());
                     a.setHoraHasta(pr.getHoraHasta());
                     
-                    logic.addAlquiler(a);
+                    try {
+                        logic.addAlquiler(a);
+                    } catch (Exception ex) {
+                        logicPre.eliminarPorToken(token);
+                        resp.getWriter().write("<html><head>" + estiloCss + "</head><body>"
+                            + "<div class='card'><h1>" + ex.getMessage() + "</h1>"
+                            + "<a href='" + AppConfig.getFrontendUrl() + "/canchas' class='btn'>Volver a Canchas</a>"
+                            + "</div></body></html>");
+                        return;
+                    }
 
                    
                     Usuario u = null;
@@ -337,7 +371,7 @@ public class ServletAlquiler_cancha extends HttpServlet {
                     
                     if (u != null && u.getMail() != null) {
                         
-                    	String baseUrl = AppConfig.getBackendUrl();
+                    	String baseUrl = AppConfig.getBackendUrl() + "/alquiler_cancha";
                     	String params = "?action=descargar_constancia" +
                                 "&id_cancha=" + pr.getIdCancha() + 
                                 "&id_usuario=" + pr.getIdUsuario() +

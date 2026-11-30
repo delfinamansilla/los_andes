@@ -18,6 +18,10 @@ const AgregarCuota: React.FC = () => {
       setError('La fecha de vencimiento y el monto son obligatorios.');
       return;
     }
+	if (Number(monto) <= 0) {
+	  setError('El monto debe ser mayor a cero.');
+	  return;
+	}
 
     try {
 		

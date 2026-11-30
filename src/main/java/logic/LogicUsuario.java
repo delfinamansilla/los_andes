@@ -200,6 +200,13 @@ public class LogicUsuario {
             throw new Exception("El DNI ya se encuentra registrado para otro usuario.");
         }
 
+        for (Usuario otro : du.getAll()) {
+            if (otro.getMail() != null && otro.getMail().equalsIgnoreCase(u.getMail())
+                    && otro.getIdUsuario() != u.getIdUsuario()) {
+                throw new Exception("El correo electrónico ingresado ya está en uso.");
+            }
+        }
+
         if (u.getTelefono() != null && !u.getTelefono().isEmpty()) {
             if (u.getCodPais() == null || !u.getCodPais().matches("\\+\\d{1,3}")) {
                 throw new Exception("El código de país no es válido (ej: +54).");
@@ -238,13 +245,16 @@ public class LogicUsuario {
     }
 
     public void aprobarSocio(int id) throws Exception{
-    	int cupoMax = lc.getCupoActual();
-        int actuales = (int) du.getAll().stream()
-                         .filter(user -> user.getRol().equalsIgnoreCase("socio") && user.isEstado())
-                         .count();
-        
-        if (actuales >= cupoMax) {
-            throw new Exception("Capacidad máxima del club alcanzada. No se puede aprobar más socios.");
+        Usuario pendiente = du.getById(id);
+        if (pendiente != null && "socio".equalsIgnoreCase(pendiente.getRol())) {
+            int cupoMax = lc.getCupoActual();
+            int actuales = (int) du.getAll().stream()
+                             .filter(user -> user.getRol().equalsIgnoreCase("socio") && user.isEstado())
+                             .count();
+
+            if (actuales >= cupoMax) {
+                throw new Exception("Capacidad máxima del club alcanzada. No se puede aprobar más socios.");
+            }
         }
         du.aprobarSocio(id);
     }
