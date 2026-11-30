@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import NavbarSocio from './NavbarSocio';
 import Footer from './Footer';
@@ -91,6 +91,8 @@ const MisCuotas: React.FC = () => {
     cargarDatos();
   }, [cargarDatos]);
   
+  const pagosProcesados = useRef<Set<string>>(new Set());
+  
   // Al volver desde Mercado Pago tras pagar exitosamente
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -98,8 +100,12 @@ const MisCuotas: React.FC = () => {
     const externalRef = queryParams.get('external_reference');
     const paymentId = queryParams.get('payment_id');
     
-    if (status === 'approved' && externalRef) {
-      const parts = externalRef.split('_');
+	if (status === 'approved' && externalRef) {
+	  const clavePago = paymentId || externalRef;
+	  if (pagosProcesados.current.has(clavePago)) return;
+	  pagosProcesados.current.add(clavePago);
+
+	  const parts = externalRef.split('_');
       const idCuotaRecuperado = parts[1];
       const idUsuarioRecuperado = parts[3];
 

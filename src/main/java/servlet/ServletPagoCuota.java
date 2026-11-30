@@ -166,7 +166,7 @@ public class ServletPagoCuota extends HttpServlet {
                 //payer.addProperty("email", "test_user_comprador@testuser.com");
                 //preferenceRequest.add("payer", payer);
                 
-                String frontendUrl = AppConfig.getFrontendUrl();
+                String frontendUrl = AppConfig.getMpReturnUrl();
                 JsonObject backUrls = new JsonObject();
                 backUrls.addProperty("success", frontendUrl + "/mis-cuotas");
                 backUrls.addProperty("failure", frontendUrl + "/mis-cuotas");

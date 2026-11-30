@@ -16,10 +16,12 @@ public class AppConfig {
         );
 
     public static String getFrontendUrl() {
-        String env = System.getenv("FRONTEND_URL");
-        if (env != null && !env.isEmpty()) return env;
-        String prop = leerPropiedad("FRONTEND_URL");
-        return (prop != null && !prop.isEmpty()) ? prop.trim() : "http://localhost:3000";
+        return "http://localhost:3000";
+    }
+
+    public static String getMpReturnUrl() {
+        String prop = leerPropiedad("TUNEL_URL");
+        return (prop != null && !prop.isEmpty()) ? prop.trim() : getFrontendUrl();
     }
     
     public static String getBackendUrl() {
