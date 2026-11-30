@@ -114,9 +114,13 @@ const MisCuotas: React.FC = () => {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params
       })
-      .then(res => res.json())
-      .then(() => {
-        setCuotasProcesadas(prevCuotas => prevCuotas.map(c => {
+	  .then(async res => {
+	    const data = await res.json();
+	    if (!res.ok) throw new Error(data.error || 'Error al registrar el pago.');
+	    return data;
+	  })
+	  .then(() => {
+	    setCuotasProcesadas(prevCuotas => prevCuotas.map(c => {
           if (c.id_cuota.toString() === idCuotaRecuperado) {
             return { 
               ...c, 
@@ -132,9 +136,15 @@ const MisCuotas: React.FC = () => {
         cargarDatos();
         navigate(location.pathname, { replace: true });
       })
-      .catch(err => {
-        console.error("Error al registrar el pago en el backend", err);
-      });
+	  .catch(err => {
+	    console.error("Error al registrar el pago en el backend", err);
+	    if (err instanceof TypeError) {
+	      setError('Hubo un problema de conexión al validar el pago. Intentá nuevamente.');
+	    } else {
+	      setError(err.message);
+	    }
+	    navigate(location.pathname, { replace: true });
+	  });
     }
   }, [location, navigate, cargarDatos]);
 
@@ -166,13 +176,13 @@ const MisCuotas: React.FC = () => {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params
     })
-    .then(res => {
-      if (!res.ok) throw new Error('El servidor respondió con un error');
-      return res.json();
-    })
+	.then(async res => {
+	  const data = await res.json();
+	  if (!res.ok) throw new Error(data.error || 'El servidor respondió con un error');
+	  return data;
+	})
     .then(data => {
       if (data.init_point) {
-        // Redirige al checkout de Mercado Pago en la misma pestaña
         window.location.href = data.init_point;
       } else {
         throw new Error("No se recibió la URL de pago.");
@@ -180,7 +190,7 @@ const MisCuotas: React.FC = () => {
     })
     .catch(err => {
       console.error("Error al crear la orden de pago:", err);
-      alert("Hubo un error al iniciar el pago. Inténtalo de nuevo.");
+      setError(err.message === 'Esta cuota ya ha sido pagada previamente.' ? err.message : 'Hubo un error al iniciar el pago. Inténtalo de nuevo.');
       setPagandoCuotaId(null);
     });
   };
@@ -200,7 +210,7 @@ const MisCuotas: React.FC = () => {
         {loading && <p className="status-message">Cargando...</p>}
         {error && <p className="status-message error">{error}</p>}
 
-        {!loading && !error && (
+        {!loading && (
           <>
             <div className="filtro-cuotas">
               <label>Filtrar por estado: </label>
