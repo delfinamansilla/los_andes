@@ -19,7 +19,11 @@ const Login: React.FC = () => {
   const handleRecuperar = async (e: React.FormEvent) => {
       e.preventDefault();
       setError(null); setSuccess(null);
-      if(!mail) { setError('Ingresa tu email.'); return; }
+	  if(!mail.trim()) { setError('Ingresa tu email.'); return; }
+	  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.trim())) {
+	    setError('Formato de mail no válido.');
+	    return;
+	  }
 
       try {
           const params = new URLSearchParams();
@@ -171,7 +175,7 @@ const Login: React.FC = () => {
             
             <h3>{isRecovering ? "Recuperar Contraseña" : "Iniciar Sesión"}</h3>
             
-            <form onSubmit={isRecovering ? handleRecuperar : handleSubmit}>
+            <form onSubmit={isRecovering ? handleRecuperar : handleSubmit} noValidate={isRecovering}>
               
               <input
                 type="email"
