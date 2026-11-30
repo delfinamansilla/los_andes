@@ -252,6 +252,7 @@ export default function InformeOcupacion() {
 	      textoConfirmar="Aceptar"
 	      onConfirmar={cerrarModal}
 	      onCancelar={cerrarModal}
+	      mostrarCancelar={false}
 	    />
 	  )}
     </div>
