@@ -253,6 +253,7 @@ const hoy = new Date().toLocaleDateString('en-CA');
 	            textoConfirmar="Aceptar"
 	            onConfirmar={cerrarModal}
 	            onCancelar={cerrarModal}
+				mostrarCancelar={false}
 	          />
 	        )}
 	      </div>
