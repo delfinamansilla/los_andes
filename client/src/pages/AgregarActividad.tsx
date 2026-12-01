@@ -51,6 +51,12 @@ const AgregarActividad: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setMensaje("");
+    if (!formData.nombre.trim()) { setMensaje("El nombre de la actividad no puede estar vacío."); return; }
+    if (!formData.cupo || Number(formData.cupo) <= 0) { setMensaje("El cupo debe ser mayor que cero."); return; }
+    if (!formData.inscripcion_desde || !formData.inscripcion_hasta) { setMensaje("Las fechas de inscripción no pueden ser nulas."); return; }
+    if (!formData.id_profesor) { setMensaje("Debe seleccionar un profesor."); return; }
+    if (!formData.id_cancha) { setMensaje("Debe seleccionar una cancha."); return; }
     setLoading(true);
 
     const payload = {
@@ -72,7 +78,7 @@ const AgregarActividad: React.FC = () => {
 
       const text = await res.text();
       const data = JSON.parse(text);
-      if (!res.ok) throw new Error(data.message || 'Error al crear la actividad');
+      if (!res.ok) throw new Error(data.error || 'Error al crear la actividad');
 	  
 	  const nuevaActividad = data.actividad || payload;
 	  setActividad(nuevaActividad);
@@ -82,7 +88,7 @@ const AgregarActividad: React.FC = () => {
       
     } catch (err) {
       console.error('🚫 Error al crear actividad:', err);
-      setMensaje("Error al crear la actividad");
+	  setMensaje(err instanceof Error ? err.message : "Error al crear la actividad");
     } finally {
       setLoading(false);
     }
@@ -99,12 +105,12 @@ const AgregarActividad: React.FC = () => {
 
 
   return (
-      <div>
+      <div className="agregar-actividad-page">
         <NavbarAdmin />
         <div className="page-container">
           <h2>Nueva Actividad</h2>
 
-          <form className="form-actividad" onSubmit={handleSubmit}>
+          <form className="form-actividad" onSubmit={handleSubmit} noValidate>
 		  {mensaje && (
 		    <div className="mensaje-simple">
 		      {mensaje}

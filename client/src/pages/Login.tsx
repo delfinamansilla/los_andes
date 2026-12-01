@@ -21,7 +21,7 @@ const Login: React.FC = () => {
       setError(null); setSuccess(null);
 	  if(!mail.trim()) { setError('Ingresa tu email.'); return; }
 	  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.trim())) {
-	    setError('Formato de mail no válido.');
+	    setError('Formato de email no válido.');
 	    return;
 	  }
 

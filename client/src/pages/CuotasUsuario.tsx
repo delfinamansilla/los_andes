@@ -235,7 +235,7 @@ const CuotasUsuario: React.FC = () => {
             <NavbarAdmin />
             <div className="error-msg">
                 <p>{error}</p>
-                <button onClick={() => navigate('/listado-socios')} className="btn-back">Volver</button>
+                <button onClick={() => navigate('/listado-socio')} className="btn-back">Volver</button>
             </div>
         </div>
       );
@@ -479,7 +479,7 @@ const CuotasUsuario: React.FC = () => {
           titulo={modalInfo.titulo}
           mensaje={modalInfo.mensaje}
           textoConfirmar="Aceptar"
-          textoCancelar="" 
+          mostrarCancelar={false}
           onConfirmar={cerrarModalInfo}
           onCancelar={cerrarModalInfo}
         />

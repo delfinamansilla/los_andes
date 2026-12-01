@@ -168,3 +168,13 @@
     transform: translateY(-5px);
   }
 }
+.actividad-detalle-page {
+  background-color: #20321E;
+  min-height: 100vh;
+}
+
+.actividad-detalle-page .page-container {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}

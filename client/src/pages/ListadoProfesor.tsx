@@ -8,6 +8,7 @@ import { API_URL } from "../config";
 interface Profesor {
   id: number;
   nombre_completo: string;
+  dni: string;
   cod_pais: string;
   telefono: string;
   mail: string;
@@ -139,6 +140,7 @@ const ListadoProfesor: React.FC = () => {
               <thead>
                 <tr>
                   <th>Nombre Completo</th>
+				  <th>DNI</th>
                   <th>Teléfono</th>
                   <th>Email</th>
                   <th>Acciones</th>
@@ -148,7 +150,8 @@ const ListadoProfesor: React.FC = () => {
                 {profesores.map((profesor) => (
                   <tr key={profesor.id}>
                     <td>{profesor.nombre_completo}</td>
-                    <td>{profesor.cod_pais} {profesor.telefono}</td>
+					<td>{profesor.dni}</td>
+					<td style={{ whiteSpace: 'nowrap' }}>{profesor.cod_pais} {profesor.telefono}</td>
                     <td>{profesor.mail}</td>
                     <td className="actions-cell">
                       <button className="btn-modify" onClick={() => handleModify(profesor)}>

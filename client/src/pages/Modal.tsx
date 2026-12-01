@@ -8,6 +8,7 @@ interface ModalProps {
   textoCancelar?: string;
   onConfirmar: () => void; 
   onCancelar: () => void;  
+  mostrarCancelar?: boolean;
 }
 
 function Modal({
@@ -17,6 +18,7 @@ function Modal({
   textoCancelar = "Cancelar",
   onConfirmar,
   onCancelar,
+  mostrarCancelar = true,
 }: ModalProps) { 
   return (
     <div className="modal-backdrop">
@@ -27,9 +29,11 @@ function Modal({
           <button className="btn-confirm" onClick={onConfirmar}>
             {textoConfirmar}
           </button>
-          <button className="btn-cancel" onClick={onCancelar}>
-            {textoCancelar}
-          </button>
+		  {mostrarCancelar && (
+		    <button className="btn-cancel" onClick={onCancelar}>
+		      {textoCancelar}
+		    </button>
+		  )}
         </div>
       </div>
     </div>

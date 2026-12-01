@@ -71,6 +71,15 @@ const AgregarHorario: React.FC = () => {
 	  const desde = nuevoHorario.horaDesde;
 	  const hasta = nuevoHorario.horaHasta;
 	  const dia = nuevoHorario.dia;
+	  
+	  if (!dia || !desde || !hasta) {
+	    setMensaje("Debe completar el día, la hora de inicio y la hora de fin.");
+	    return;
+	  }
+	  if (desde >= hasta) {
+	    setMensaje("La hora de inicio debe ser anterior a la hora de fin.");
+	    return;
+	  }
 
 
 	  const choqueProfesor = ocupadosProfesor.some(h =>
@@ -79,10 +88,7 @@ const AgregarHorario: React.FC = () => {
 	    hasta > h.horaDesde
 	  );
 
-	  if (choqueProfesor) {
-	    setMensaje("El profesor no está disponible en ese horario.");
-	    return;
-	  }
+	
 
 
 	  const choqueCancha = ocupadosCancha.some(h =>
@@ -91,8 +97,11 @@ const AgregarHorario: React.FC = () => {
 	    hasta > h.horaDesde
 	  );
 
-	  if (choqueCancha) {
-	    setMensaje("La cancha no está disponible en ese horario.");
+	  if (choqueProfesor || choqueCancha) {
+	    const errores: string[] = [];
+	    if (choqueProfesor) errores.push("El profesor no está disponible en ese horario.");
+	    if (choqueCancha) errores.push("La cancha no está disponible en ese horario.");
+	    setMensaje(errores.join("\n"));
 	    return;
 	  }
     try {
@@ -103,17 +112,21 @@ const AgregarHorario: React.FC = () => {
       formData.append("hora_hasta", nuevoHorario.horaHasta);
       formData.append("id_actividad", nuevoHorario.id_actividad.toString());
 
-      const response = await fetch("${API_URL}/horario", {
+      const response = await fetch(`${API_URL}/horario`, {
         method: "POST",
         body: formData,
       });
 
-      if (!response.ok) throw new Error("Error al agregar horario");
+	  if (!response.ok) {
+	    const data = await response.json().catch(() => ({}));
+	    throw new Error(data.error || "Error al agregar horario");
+	  }
 
       await cargarHorarios(nuevoHorario.id_actividad);
       setNuevoHorario({ ...nuevoHorario, dia: "", horaDesde: "", horaHasta: "" });
     } catch (error) {
       console.error("❌ Error agregando horario:", error);
+	  setMensaje(error instanceof Error ? error.message : "Error al agregar horario");
     }
   };
 

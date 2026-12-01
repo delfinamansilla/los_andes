@@ -121,3 +121,14 @@
   font-size: 14px;
   text-align: center;
 }
+
+.agregar-actividad-page {
+  background-color: #20321E;
+  min-height: 100vh;
+}
+
+.agregar-actividad-page .page-container {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
