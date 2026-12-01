@@ -62,6 +62,11 @@ public class LogicCancha {
         if (existente == null) {
             throw new Exception("No existe la cancha a actualizar.");
         }
+        for (Cancha otra : dataCancha.getAll()) {
+            if (otra.getNro_cancha() == c.getNro_cancha() && otra.getId() != c.getId()) {
+                throw new Exception("Ya existe una cancha con ese número.");
+            }
+        }
         dataCancha.update(c);
     }
 

@@ -14,7 +14,7 @@ import entities.Salon;
 import logic.LogicSalon;
 
 @WebServlet("/salon")
-@MultipartConfig(maxFileSize = 2 * 1024 * 1024) 
+@MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 12 * 1024 * 1024) 
 public class ServletSalon extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private LogicSalon logicSalon;
@@ -135,8 +135,9 @@ public class ServletSalon extends HttpServlet {
 
         } catch (Exception e) {
             e.printStackTrace();
-            request.setAttribute("error", e.getMessage());
-            request.getRequestDispatcher("error.jsp").forward(request, response);
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
         }
     }
 
@@ -243,8 +244,9 @@ public class ServletSalon extends HttpServlet {
 
         } catch (Exception e) {
             e.printStackTrace();
-            request.setAttribute("error", e.getMessage());
-            request.getRequestDispatcher("error.jsp").forward(request, response);
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
         }
     }
 }

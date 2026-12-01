@@ -65,7 +65,8 @@ const ModificarCancha: React.FC = () => {
         localStorage.removeItem('canchaSeleccionada');
         setTimeout(() => navigate('/canchas-admin'), 2000);
       } else {
-        setMensajeError('Error al actualizar la cancha');
+		const data = await res.json().catch(() => ({}));
+		setMensajeError(data.error || 'Error al actualizar la cancha');
         setTimeout(() => setMensajeError(''), 3000);
       }
     } catch (err) {

@@ -69,7 +69,8 @@ const ModificarSalon: React.FC = () => {
         localStorage.removeItem('salonSeleccionado');
         setTimeout(() => navigate('/salones-admin'), 2000);
       } else {
-        setMensajeError('Error al actualizar el salón');
+		const data = await res.json().catch(() => ({}));
+		setMensajeError(data.error || 'Error al actualizar el salón');
         setTimeout(() => setMensajeError(''), 3000);
       }
     } catch (err) {

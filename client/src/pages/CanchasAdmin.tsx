@@ -34,7 +34,7 @@ const CanchasAdmin = () => {
     fetchCanchas();
   }, []);
 
-  const handleEliminar = (cancha: Cancha) => {
+/*  const handleEliminar = (cancha: Cancha) => {
     setCanchaAEliminar(cancha);
     setShowModalEliminar(true);
   };
@@ -55,7 +55,7 @@ const CanchasAdmin = () => {
       setShowModalEliminar(false);
       setCanchaAEliminar(null);
     }
-  };
+  };*/
 
   const handleModificar = (cancha: Cancha) => {
     localStorage.setItem('canchaSeleccionada', JSON.stringify(cancha));
@@ -90,26 +90,12 @@ const CanchasAdmin = () => {
                 <button onClick={() => handleModificar(c)} className="btn-modificar">
                   Modificar datos
                 </button>
-                <button onClick={() => handleEliminar(c)} className="btn-eliminar">
-                  Eliminar
-                </button>
               </div>
             </li>
           ))}
         </ul>
       </div>
 
-      {showModalEliminar && canchaAEliminar && (
-        <div className="modal-backdrop">
-          <div className="modal">
-            <h3>¿Estás seguro que quieres eliminar la cancha {canchaAEliminar.nro_cancha}?</h3>
-            <div className="modal-buttons">
-              <button onClick={confirmarEliminar} className="btn-confirm">Sí</button>
-              <button onClick={() => setShowModalEliminar(false)} className="btn-cancel">No</button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

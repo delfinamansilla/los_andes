@@ -82,16 +82,7 @@
   border: none;
 }
 
-.btn-modificar {
-  background-color: #DDD8CA;
-  color: #20321E;
-  border: 2px solid #20321E;
-}
 
-.btn-modificar:hover {
-  background-color: #c9c4b5;
-  border-color: #466245;
-}
 
 
 .btn-eliminar {
@@ -165,4 +156,44 @@
 .btn-cancel:hover {
   background-color: #c9c4b5;
   border-color: #466245;
+}
+
+/* Botones de las tarjetas de canchas y salones: mismo estilo y animación */
+.canchas-admin-page .cancha-buttons,
+.salones-admin-page .salon-buttons {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: 20px !important;
+}
+
+.canchas-admin-page .cancha-buttons button,
+.salones-admin-page .salon-buttons button {
+  flex: 1 !important;
+  min-width: 120px !important;
+  max-width: 160px !important;
+  padding: 10px 16px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background-color: #20321E !important;
+  color: #DDD8CA !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+  transform: translateY(0) !important;
+}
+
+.canchas-admin-page .cancha-buttons button:hover,
+.salones-admin-page .salon-buttons button:hover {
+  background-color: #466245 !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.canchas-admin-page .cancha-buttons button:active,
+.salones-admin-page .salon-buttons button:active {
+  transform: translateY(0) !important;
 }

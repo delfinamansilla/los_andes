@@ -95,10 +95,8 @@ const NavbarAdmin: React.FC = () => {
             {activeMenu === 'infra' && (
               <ul className="dropdown">
                 <li><button onClick={() => navigate('/canchas-admin')}>Canchas</button></li>
-                <li><button onClick={() => navigate('/crear')}>Agregar cancha</button></li>
                 <hr />
                 <li><button onClick={() => navigate('/salones-admin')}>Salones</button></li>
-                <li><button onClick={() => navigate('/crear-salon')}>Agregar salón</button></li>
 				<hr />
 				<li>
 				<button onClick={() => navigate('/informe-ocupacion')}>

@@ -33,7 +33,7 @@ const SalonesAdmin = () => {
     fetchSalones();
   }, []);
 
-  const handleEliminar = (salon: Salon) => {
+ /* const handleEliminar = (salon: Salon) => {
     setSalonAEliminar(salon);
     setShowModalEliminar(true);
   };
@@ -56,7 +56,7 @@ const SalonesAdmin = () => {
       setShowModalEliminar(false);
       setSalonAEliminar(null);
     }
-  };
+  };*/
 
   const handleModificar = (salon: Salon) => {
     localStorage.setItem('salonSeleccionado', JSON.stringify(salon));
@@ -112,38 +112,12 @@ const SalonesAdmin = () => {
                   Modificar
                 </button>
 
-                <button 
-                  onClick={() => handleEliminar(s)} 
-                  className="btn-eliminar"
-                >
-                  Eliminar
-                </button>
               </div>
             </li>
           ))}
         </ul>
       </div>
 
-      {showModalEliminar && salonAEliminar && (
-        <div className="modal-backdrop">
-          <div className="modal">
-            <h3>
-              ¿Estás seguro que deseas eliminar el salón "{salonAEliminar.nombre}"?
-            </h3>
-            <div className="modal-buttons">
-              <button onClick={confirmarEliminar} className="btn-confirm">
-                Sí
-              </button>
-              <button
-                onClick={() => setShowModalEliminar(false)}
-                className="btn-cancel"
-              >
-                No
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
