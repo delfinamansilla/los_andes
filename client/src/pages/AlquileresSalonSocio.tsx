@@ -26,6 +26,7 @@ const AlquileresSalonUsuario: React.FC = () => {
   const [socio, setSocio] = useState<Socio | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [nombrePorSalon, setNombrePorSalon] = useState<Record<number, string>>({});
 
   useEffect(() => {
     cargarDatos();
@@ -55,6 +56,13 @@ const AlquileresSalonUsuario: React.FC = () => {
       );
 
       setAlquileres(dataOrdenada);
+	  const resSalones = await fetch(`${API_URL}/salon?action=listar`);
+	        if (resSalones.ok) {
+	          const salones = await resSalones.json();
+	          const mapa: Record<number, string> = {};
+	          salones.forEach((s: any) => { mapa[s.id] = s.nombre; });
+	          setNombrePorSalon(mapa);
+	        }
 
     } catch (err: any) {
       console.error(err);
@@ -141,7 +149,7 @@ const AlquileresSalonUsuario: React.FC = () => {
                                 
                                 <td>
                                     <span style={{fontWeight: 'bold', color: '#20321E'}}>
-                                        Salón N° {alquiler.idSalon}
+                                                                                {nombrePorSalon[alquiler.idSalon] ?? `Salón ${alquiler.idSalon}`}
                                     </span>
                                 </td>
                                 

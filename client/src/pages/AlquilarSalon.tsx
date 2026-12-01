@@ -106,7 +106,8 @@ const AlquilarSalon: React.FC = () => {
 	  if (res.ok && data.status === "mail_enviado") {
 	          setModalType('success');
 	          setModalMessage('Te enviamos un mail para confirmar la reserva. Revisá tu bandeja!');
-	      } else {
+			  setTimeout(() => navigate('/inicio-socio'), 5000);	      
+		  } else {
 	          setModalType('error');
 	          setModalMessage(data.error || 'El horario ya no está disponible'); 
 	      }
@@ -184,12 +185,12 @@ const AlquilarSalon: React.FC = () => {
 	        <h3>{modalType === 'error' ? 'Error' : 'Éxito'}</h3>
 	        <p>{modalMessage}</p>
 	        <div className="modal-buttons">
-	          <button
-	            className={modalType === 'error' ? 'btn-cancel' : 'btn-confirm'}
-	            onClick={() => setModalMessage(null)}
-	          >
-	            Cerrar
-	          </button>
+			<button
+			  className={modalType === 'error' ? 'btn-cancel' : 'btn-confirm'}
+			  onClick={() => modalType === 'error' ? setModalMessage(null) : navigate('/inicio-socio')}
+			>
+			  {modalType === 'error' ? 'Cerrar' : 'Aceptar'}
+			</button>
 	        </div>
 	      </div>
 	    </div>

@@ -26,6 +26,7 @@ const AlquileresCanchasUsuario: React.FC = () => {
   const [socio, setSocio] = useState<Socio | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [nroPorCancha, setNroPorCancha] = useState<Record<number, number>>({});
 
   useEffect(() => {
     cargarDatos();
@@ -55,6 +56,13 @@ const AlquileresCanchasUsuario: React.FC = () => {
       );
 
       setAlquileres(dataOrdenada);
+	  const resCanchas = await fetch(`${API_URL}/cancha?action=listar`);
+	        if (resCanchas.ok) {
+	          const canchas = await resCanchas.json();
+	          const mapa: Record<number, number> = {};
+	          canchas.forEach((c: any) => { mapa[c.id] = c.nro_cancha; });
+	          setNroPorCancha(mapa);
+	        }
 
     } catch (err: any) {
       console.error(err);
@@ -141,7 +149,7 @@ const AlquileresCanchasUsuario: React.FC = () => {
                                 
                                 <td>
                                     <span style={{fontWeight: 'bold', color: '#20321E'}}>
-                                        Cancha N° {alquiler.id_cancha}
+                                                                                Cancha N° {nroPorCancha[alquiler.id_cancha] ?? alquiler.id_cancha}
                                     </span>
                                 </td>
                                 
