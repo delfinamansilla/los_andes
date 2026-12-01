@@ -80,6 +80,10 @@ public class DataUsuario {
                     u.setContrasenia(rs.getString("contrasenia"));
                     u.setEstado(rs.getBoolean("estado"));
                     u.setRol(rs.getString("rol"));
+                    Date fechaAlta = rs.getDate("fecha_alta");
+                    if (fechaAlta != null) {
+                        u.setFechaAlta(fechaAlta.toLocalDate());
+                    }
 
                     usuarios.add(u);
                 }
@@ -146,6 +150,10 @@ public class DataUsuario {
                 u.setContrasenia(rs.getString("contrasenia"));
                 u.setEstado(rs.getBoolean("estado"));
                 u.setRol(rs.getString("rol"));
+                Date fechaAlta = rs.getDate("fecha_alta");
+                if (fechaAlta != null) {
+                    u.setFechaAlta(fechaAlta.toLocalDate());
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -169,8 +177,8 @@ public class DataUsuario {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "INSERT INTO usuario (nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia, estado, rol, cod_pais) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO usuario (nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia, estado, rol, cod_pais, fecha_alta) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())",
                 PreparedStatement.RETURN_GENERATED_KEYS
             );
             stmt.setString(1, u.getNombreCompleto());
@@ -412,7 +420,7 @@ public class DataUsuario {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "UPDATE usuario SET estado = true WHERE id = ?"
+                    "UPDATE usuario SET estado = true, fecha_alta = CURDATE() WHERE id = ?"
             );
 
             stmt.setInt(1, id);

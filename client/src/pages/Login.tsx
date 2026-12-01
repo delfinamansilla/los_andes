@@ -41,7 +41,7 @@ const Login: React.FC = () => {
       } catch(err) { setError('Error de conexión'); }
     };
 	
-	const verificarCuotas = async (usuarioId: number): Promise<boolean> => {
+		const verificarCuotas = async (usuarioId: number, fechaAlta?: string): Promise<boolean> => {
 	    try {
 		
 	      const resCuotas = await fetch(`${API_URL}/cuota?action=listar`);
@@ -50,7 +50,9 @@ const Login: React.FC = () => {
 	        return true; 
 	      }
 
-	      const todasLasCuotas = await resCuotas.json();
+		  const todasLasCuotas = (await resCuotas.json()).filter(
+		    (c: any) => !fechaAlta || c.fecha_cuota >= fechaAlta
+		  );
 
 	      const cuotasOrdenadas = todasLasCuotas.sort((a: any, b: any) => {
 	        const fechaA = new Date(a.fecha_vencimiento);
@@ -130,7 +132,7 @@ const Login: React.FC = () => {
        
 		  if (data.usuario.rol === 'socio') {
 			
-			const puedeAcceder = await verificarCuotas(data.usuario.id);
+			const puedeAcceder = await verificarCuotas(data.usuario.id, data.usuario.fecha_alta);
 			          
 	          if (!puedeAcceder) {
 	            setError('Tenés las últimas dos cuotas sin pagar. Por favor, acércate a la oficina o envía un mail a losandesclubrosario@gmail.com para regularizar tu situación.');
