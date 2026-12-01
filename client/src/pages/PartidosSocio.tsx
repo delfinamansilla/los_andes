@@ -37,27 +37,31 @@ const PartidosSocio: React.FC = () => {
     cargarPartidos();
   }, [filtro]);
   
+  const formatearFecha = (d: Date) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${dd}`;
+  };
+
   const obtenerRangoFechas = () => {
     const hoy = new Date();
     const desde = new Date();
-    const hasta = new Date(); 
+    const hasta = new Date();
 
     if (filtro === "semana") {
       const diaSemana = hoy.getDay();
       desde.setDate(hoy.getDate() - (diaSemana === 0 ? 6 : diaSemana - 1));
+      hasta.setTime(desde.getTime());
       hasta.setDate(desde.getDate() + 6);
     } else if (filtro === "proximos") {
-      desde.setDate(hoy.getDate()); 
       hasta.setDate(hoy.getDate() + 30);
     } else {
       desde.setDate(hoy.getDate() - 30);
       hasta.setDate(hoy.getDate() - 1);
     }
 
-    return { 
-      desde: desde.toISOString().split("T")[0], 
-      hasta: hasta.toISOString().split("T")[0] 
-    };
+    return { desde: formatearFecha(desde), hasta: formatearFecha(hasta) };
   };
 
   const cargarPartidos = async () => {
@@ -153,8 +157,8 @@ const PartidosSocio: React.FC = () => {
                     
                     <div className="card-top">
                       <span className="categoria-tag">{p.categoria}</span>
-                      <span className={`estado-tag ${new Date(p.fecha) < new Date() ? 'pasados' : 'proximos'}`}>
-                        {new Date(p.fecha) < new Date() ? "Finalizado" : "Programado"}
+					  <span className={`estado-tag ${p.fecha < formatearFecha(new Date()) ? 'pasados' : 'proximos'}`}>
+					    {p.fecha < formatearFecha(new Date()) ? "Finalizado" : "Programado"}
                       </span>
                     </div>
 
