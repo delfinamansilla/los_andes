@@ -53,7 +53,7 @@ const MiCuenta: React.FC = () => {
 	params.append('cod_pais', codPais);
     params.append('telefono', telefono);
     params.append('mail', mail);
-    params.append('contrasenia', usuario.contrasenia); 
+    params.append('contrasenia', ''); 
     params.append('rol', usuario.rol);
     params.append('estado', 'true');
     if (fechaNacimiento) params.append('fecha_nacimiento', fechaNacimiento);
@@ -85,6 +85,11 @@ const MiCuenta: React.FC = () => {
 
   const handleCambiarContrasenia = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!contraseñaActual || !nuevaContraseña || !confirmarNuevaContraseña) {
+      setMensajeError('Debe completar todos los campos.');
+      setTimeout(() => setMensajeError(''), 3000);
+      return;
+    }
     if (nuevaContraseña !== confirmarNuevaContraseña) {
       setMensajeError('Las contraseñas no coinciden');
       setTimeout(() => setMensajeError(''), 3000);
@@ -92,12 +97,27 @@ const MiCuenta: React.FC = () => {
     }
 
     try {
+      const verificar = new URLSearchParams();
+      verificar.append('action', 'login');
+      verificar.append('mail', usuario.mail);
+      verificar.append('contrasenia', contraseñaActual);
+      const resVerif = await fetch(`${API_URL}/usuario`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: verificar.toString(),
+      });
+      if (!resVerif.ok) {
+        setMensajeError('La contraseña actual es incorrecta.');
+        setTimeout(() => setMensajeError(''), 3000);
+        return;
+      }
+
       const params = new URLSearchParams();
       params.append('action', 'actualizar');
       params.append('id', usuario.id);
       params.append('nombre_completo', nombreCompleto);
       params.append('dni', dni);
-	  params.append('cod_pais', codPais);
+      params.append('cod_pais', codPais);
       params.append('telefono', telefono);
       params.append('mail', mail);
       params.append('contrasenia', nuevaContraseña);
@@ -113,9 +133,9 @@ const MiCuenta: React.FC = () => {
 
       if (res.ok) {
         setMensajeExito('Contraseña cambiada correctamente');
-        const updatedUser = { ...usuario, contrasenia: nuevaContraseña };
-        localStorage.setItem('usuario', JSON.stringify(updatedUser));
-        setUsuario(updatedUser);
+        setContraseñaActual('');
+        setNuevaContraseña('');
+        setConfirmarNuevaContraseña('');
         setMostrarFormulario(false);
         setTimeout(() => setMensajeExito(''), 3000);
       } else {

@@ -13,6 +13,8 @@ public class Usuario {
     private boolean estado;
     private String rol;
     private String cod_pais;
+    private LocalDate fecha_alta;
+    
 
 
 
@@ -69,5 +71,7 @@ public class Usuario {
     public void setRol(String rol) { this.rol = rol; }
     public void setIdUsuario(Integer id) { this.id = id; }
     public void setCodPais(String cod_pais) { this.cod_pais = cod_pais; }
+    public LocalDate getFechaAlta() { return fecha_alta; }
+    public void setFechaAlta(LocalDate fecha_alta) { this.fecha_alta = fecha_alta; }
 
 }

@@ -90,7 +90,9 @@ const CuotasUsuario: React.FC = () => {
       const dataMontos = await resMontos.json();
       const dataPagos = await resPagos.json();
 
-      setCuotas(dataCuotas);
+      setCuotas(dataCuotas.filter(
+	  	(c: Cuota) => !userObj.fecha_alta || c.fecha_cuota >= userObj.fecha_alta
+	  ));
       setMontos(dataMontos);
       setPagos(dataPagos);
     

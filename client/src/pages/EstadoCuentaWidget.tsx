@@ -7,6 +7,7 @@ interface Cuota {
   id: number;
   nro_cuota: number;
   fecha_vencimiento: string;
+  fecha_cuota: string;
 }
 
 interface Monto {
@@ -49,7 +50,10 @@ const EstadoCuentaWidget: React.FC = () => {
       fetch(`${API_URL}/pagocuota?action=listar_por_usuario&id_usuario=${usuario.id}`).then(res => res.json())
     ])
     .then(([todasLasCuotas, todosLosMontos, misPagos]: [Cuota[], Monto[], Pago[]]) => {
-      const datosCombinados = todasLasCuotas.map(cuota => {
+	  const cuotasDesdeAlta = todasLasCuotas.filter(
+	    c => !usuario.fecha_alta || c.fecha_cuota >= usuario.fecha_alta
+	  );
+	  const datosCombinados = cuotasDesdeAlta.map(cuota => {
         const montoEncontrado = todosLosMontos.find(m => m.id_cuota === cuota.id);
         const pagoEncontrado = misPagos.find(p => p.id_cuota === cuota.id);
 

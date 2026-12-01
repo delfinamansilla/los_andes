@@ -30,7 +30,13 @@ const Credencial: React.FC = () => {
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
  
     const file = event.target.files?.[0];
-    if (!file || !id) return;
+	if (!file || !id) return;
+	if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+	  setError('Error al subir la foto.');
+	  setTimeout(() => setError(''), 3000);
+	  event.target.value = '';
+	  return;
+	}
     const formData = new FormData();
     formData.append('idUsuario', id);
     formData.append('foto', file);
@@ -53,7 +59,7 @@ const Credencial: React.FC = () => {
     fileInputRef.current?.click();
   };
 
-  if (error) return <div className="pagina-credencial"><p>{error}</p></div>;
+  if (error && !socio) return <div className="pagina-credencial"><p>{error}</p></div>;
   if (!socio) return <div className="pagina-credencial"><p>Cargando...</p></div>;
 
   return (

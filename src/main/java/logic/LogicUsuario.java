@@ -93,29 +93,24 @@ public class LogicUsuario {
      * @throws Exception Si alguna validación de negocio falla o el usuario no existe.
      */
     public void update(Usuario u) throws Exception {
-        if (u.getContrasenia() == null || u.getContrasenia().isEmpty()){
-        } else if (u.getContrasenia().length() < 8) {
-            throw new Exception("La nueva contraseña debe tener al menos 8 caracteres.");
-        }
-        validarUsuario(u);
-        
-        u.setMail(u.getMail().toLowerCase());
-
-        if (u.getContrasenia() != null && !u.getContrasenia().trim().isEmpty()) {
-
-            u.setContrasenia(hashPassword(u.getContrasenia()));
-        } else {
+        if (u.getContrasenia() == null || u.getContrasenia().isEmpty()) {
             Usuario usuarioActual = du.getById(u.getIdUsuario());
-            
             if (usuarioActual == null) {
                 throw new Exception("No se encontró el usuario que intenta modificar.");
             }
-            
             u.setContrasenia(usuarioActual.getContrasenia());
+            validarUsuario(u);
+        } else {
+            if (u.getContrasenia().length() < 8) {
+                throw new Exception("La nueva contraseña debe tener al menos 8 caracteres.");
+            }
+            validarUsuario(u);
+            u.setContrasenia(hashPassword(u.getContrasenia()));
         }
-
+        u.setMail(u.getMail().toLowerCase());
         du.update(u);
     }
+    
     /**
      * Procesa la eliminación de un usuario.
      * @param id El ID del usuario a eliminar.
