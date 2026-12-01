@@ -290,7 +290,14 @@ const PartidoDetalle: React.FC = () => {
         </div>
 
         {modalAbierto && (
-          <Modal mensaje={modalMensaje} onCancelar={() => setModalAbierto(false)} onConfirmar={modalAccion || (() => setModalAbierto(false))} />
+			<Modal
+			  titulo={modalAccion ? "Confirmar acción" : "Información"}
+			  mensaje={modalMensaje}
+			  textoConfirmar={modalAccion ? "Confirmar" : "Aceptar"}
+			  onCancelar={() => setModalAbierto(false)}
+			  onConfirmar={modalAccion || (() => setModalAbierto(false))}
+			  mostrarCancelar={!!modalAccion}
+			/>
         )}
       </div>
     );

@@ -48,10 +48,9 @@ const AdminPartidos: React.FC = () => {
       hasta.setDate(hoy.getDate() - 1);
     }
 
-    return { 
-      desde: desde.toISOString().split("T")[0], 
-      hasta: hasta.toISOString().split("T")[0] 
-    };
+	const f = (d: Date) =>
+	  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+	return { desde: f(desde), hasta: f(hasta) };
   };
 
   const cargarPartidos = async () => {

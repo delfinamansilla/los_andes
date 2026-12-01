@@ -113,7 +113,7 @@ const AgregarPartido: React.FC = () => {
 	<NavbarAdmin/>
 	<div className="page-container">
 	  <h2>Nuevo Partido</h2>
-	  <form className="form-partido" onSubmit={handleSubmit}>
+	  <form className="form-partido" onSubmit={handleSubmit} noValidate>
 
 	    <label>
 	      Fecha partido:
