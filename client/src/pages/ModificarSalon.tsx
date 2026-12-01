@@ -3,6 +3,7 @@ import NavbarAdmin from './NavbarAdmin';
 import { useNavigate } from 'react-router-dom';
 import '../styles/ModificarSalon.css';
 import { API_URL } from "../config";
+import Modal from './Modal';
 
 interface Salon {
   id: number;
@@ -10,6 +11,7 @@ interface Salon {
   capacidad: number;
   descripcion: string;
   imagen: string | null;
+  estado: boolean;
 }
 
 const ModificarSalon: React.FC = () => {
@@ -22,6 +24,8 @@ const ModificarSalon: React.FC = () => {
   const [nombre, setNombre] = useState('');
   const [capacidad, setCapacidad] = useState(0);
   const [descripcion, setDescripcion] = useState('');
+  const [estado, setEstado] = useState(true);
+  const [mostrarModal, setMostrarModal] = useState(false);
   const [nuevaImagen, setNuevaImagen] = useState<File | null>(null);
 
   const [previewImagen, setPreviewImagen] = useState<string | null>(null);
@@ -37,12 +41,22 @@ const ModificarSalon: React.FC = () => {
     setNombre(s.nombre);
     setCapacidad(s.capacidad);
     setDescripcion(s.descripcion);
+	setEstado(s.estado !== false);
 
     setPreviewImagen(s.imagen);
   }, [navigate]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!salon) return;
+    if (salon.estado !== false && !estado) {
+      setMostrarModal(true);
+      return;
+    }
+    guardar();
+  };
+
+  const guardar = async () => {
     if (!salon) return;
 
     const formData = new FormData();
@@ -51,6 +65,7 @@ const ModificarSalon: React.FC = () => {
     formData.append('nombre', nombre);
     formData.append('capacidad', capacidad.toString());
     formData.append('descripcion', descripcion);
+	formData.append('estado', estado.toString());
 
     if (nuevaImagen) {
       formData.append('imagen', nuevaImagen);
@@ -65,9 +80,12 @@ const ModificarSalon: React.FC = () => {
       });
 
       if (res.ok) {
-        setMensajeExito('Salón actualizado correctamente');
-        localStorage.removeItem('salonSeleccionado');
-        setTimeout(() => navigate('/salones-admin'), 2000);
+		const data = await res.json().catch(() => ({}));
+		setMensajeExito(data.cancelados > 0
+		  ? `Salón actualizado correctamente. Se cancelaron ${data.cancelados} reservas y se avisó por mail a los socios.`
+		  : 'Salón actualizado correctamente');
+		localStorage.removeItem('salonSeleccionado');
+		setTimeout(() => navigate('/salones-admin'), 4000);
       } else {
 		const data = await res.json().catch(() => ({}));
 		setMensajeError(data.error || 'Error al actualizar el salón');
@@ -92,8 +110,16 @@ const ModificarSalon: React.FC = () => {
   if (!salon) return <p>Cargando salón...</p>;
 
   return (
-    <div className="pag-modificar-salon">
-      <NavbarAdmin />
+	<div className="pag-modificar-salon">
+	  <NavbarAdmin />
+	  {mostrarModal && (
+	    <Modal
+	      titulo="Confirmar cambio de estado"
+	      mensaje="Al marcar el salón como no disponible se cancelarán todas sus reservas futuras y se avisará por mail a los socios. ¿Desea continuar?"
+	      onConfirmar={() => { setMostrarModal(false); guardar(); }}
+	      onCancelar={() => setMostrarModal(false)}
+	    />
+	  )}
 
 	  <div className="contenido-salon">
 	    <h1>Modificar Salón {salon.nombre}</h1>
@@ -124,7 +150,13 @@ const ModificarSalon: React.FC = () => {
               onChange={(e) => setDescripcion(e.target.value)}
             />
 
-            <label>Nueva Imagen (opcional):</label>
+			<label>Estado:</label>
+			<select value={estado ? 'true' : 'false'} onChange={(e) => setEstado(e.target.value === 'true')}>
+			  <option value="true">Disponible</option>
+			  <option value="false">No disponible</option>
+			</select>
+
+			<label>Nueva Imagen (opcional):</label>
             <input 
               type="file" 
               accept="image/*" 

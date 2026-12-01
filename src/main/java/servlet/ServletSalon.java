@@ -69,6 +69,7 @@ public class ServletSalon extends HttpServlet {
                     sb.append("\"nombre\":\"").append(s.getNombre()).append("\",");
                     sb.append("\"capacidad\":").append(s.getCapacidad()).append(",");
                     sb.append("\"descripcion\":\"").append(s.getDescripcion()).append("\",");
+                    sb.append("\"estado\":").append(s.isEstado()).append(",");
                     if (s.getImagen() != null) {
                         sb.append("\"imagen\":\"data:image/jpeg;base64,");
                         sb.append(java.util.Base64.getEncoder().encodeToString(s.getImagen()));
@@ -102,6 +103,7 @@ public class ServletSalon extends HttpServlet {
                     json.append("\"nombre\":\"").append(s.getNombre()).append("\",");
                     json.append("\"capacidad\":").append(s.getCapacidad()).append(",");
                     json.append("\"descripcion\":\"").append(s.getDescripcion()).append("\",");
+                    json.append("\"estado\":").append(s.isEstado()).append(",");
 
                     if (s.getImagen() != null) {
                         json.append("\"imagen\":\"data:image/jpeg;base64,");
@@ -219,6 +221,7 @@ public class ServletSalon extends HttpServlet {
                 s.setNombre(request.getParameter("nombre"));
                 s.setCapacidad(Integer.parseInt(request.getParameter("capacidad")));
                 s.setDescripcion(request.getParameter("descripcion"));
+                s.setEstado(Boolean.parseBoolean(request.getParameter("estado")));
 
                 Part imgPart = request.getPart("imagen");
 
@@ -230,10 +233,10 @@ public class ServletSalon extends HttpServlet {
                     s.setImagen(salonActual.getImagen());
                 }
 
-                logicSalon.update(s);
+                int cancelados = logicSalon.update(s);
 
                 response.setContentType("application/json");
-                response.getWriter().write("{\"status\":\"ok\"}");
+                response.getWriter().write("{\"status\":\"ok\",\"cancelados\":" + cancelados + "}");
                 break;
             }
 

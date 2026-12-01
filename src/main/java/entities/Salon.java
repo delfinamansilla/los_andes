@@ -6,6 +6,7 @@ public class Salon {
     private int capacidad;
     private String descripcion;
     private byte[] imagen; 
+    private boolean estado = true;
 
     public Salon() {
     }
@@ -78,6 +79,13 @@ public class Salon {
 
     public void setImagen(byte[] imagen) {
         this.imagen = imagen;
+    }
+    public boolean isEstado() {
+        return estado;
+    }
+
+    public void setEstado(boolean estado) {
+        this.estado = estado;
     }
 
     @Override

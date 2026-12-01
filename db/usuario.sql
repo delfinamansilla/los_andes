@@ -9,3 +9,4 @@ ALTER TABLE profesor ADD COLUMN dni VARCHAR(8) NULL AFTER nombre_completo;
 UPDATE profesor SET dni = LPAD(id, 8, '0') WHERE dni IS NULL;
 ALTER TABLE profesor MODIFY dni VARCHAR(8) NOT NULL;
 ALTER TABLE profesor ADD UNIQUE (dni);
+ALTER TABLE salon ADD estado TINYINT(1) NOT NULL DEFAULT 1;

@@ -24,6 +24,7 @@ public class DataSalon {
                     s.setCapacidad(rs.getInt("capacidad"));
                     s.setDescripcion(rs.getString("descripcion"));
                     s.setImagen(rs.getBytes("imagen"));
+                    s.setEstado(rs.getBoolean("estado"));
 
                     salones.add(s);
                 }
@@ -62,6 +63,7 @@ public class DataSalon {
                 s.setCapacidad(rs.getInt("capacidad"));
                 s.setDescripcion(rs.getString("descripcion"));
                 s.setImagen(rs.getBytes("imagen")); 
+                s.setEstado(rs.getBoolean("estado"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -124,7 +126,7 @@ public class DataSalon {
 
         try {
             stmt = DbConnector.getInstancia().getConn().prepareStatement(
-                "UPDATE salon SET nombre=?, capacidad=?, descripcion=?, imagen=? WHERE id=?"
+                    "UPDATE salon SET nombre=?, capacidad=?, descripcion=?, imagen=?, estado=? WHERE id=?"
             );
             stmt.setString(1, s.getNombre());
             stmt.setInt(2, s.getCapacidad());
@@ -136,7 +138,8 @@ public class DataSalon {
                 stmt.setNull(4, Types.BLOB);
             }
 
-            stmt.setInt(5, s.getId());
+            stmt.setBoolean(5, s.isEstado());
+            stmt.setInt(6, s.getId());
             stmt.executeUpdate();
 
         } catch (SQLException e) {

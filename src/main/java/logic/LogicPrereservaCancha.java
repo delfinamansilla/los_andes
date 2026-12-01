@@ -19,6 +19,10 @@ public class LogicPrereservaCancha {
 	        LocalTime desde,
 	        LocalTime hasta
 	) throws Exception {
+		entities.Cancha cancha = new data.DataCancha().getOne(idCancha);
+		if (cancha == null || !cancha.isEstado()) {
+		    throw new Exception("La cancha no está disponible.");
+		}
 		for (entities.Alquiler_cancha alq : new data.DataAlquiler_cancha().getAlquileresByCancha(idCancha)) {
 	        if (alq.getFechaAlquiler().equals(fecha)
 	                && desde.isBefore(alq.getHoraHasta())

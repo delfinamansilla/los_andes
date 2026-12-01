@@ -8,6 +8,7 @@ interface Salon {
   nombre: string;
   capacidad: number;
   descripcion: string;
+  estado: boolean;
   imagen: string | null; 
 }
 
@@ -96,6 +97,7 @@ const SalonesAdmin = () => {
 
               <p><strong>Capacidad:</strong> {s.capacidad} personas</p>
               <p><strong>Descripción:</strong> {s.descripcion}</p>
+			  <p><strong>Estado:</strong> {s.estado ? 'Disponible' : 'No disponible'}</p>
 
               <div className="salon-buttons">
                 <button 

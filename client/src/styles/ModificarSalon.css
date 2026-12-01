@@ -47,7 +47,8 @@
   font-size: 0.95rem;
 }
 
-.modificar-salon input {
+.modificar-salon input,
+.modificar-salon select {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #466245;
@@ -59,7 +60,8 @@
   transition: all 0.2s;
 }
 
-.modificar-salon input:focus {
+.modificar-salon input:focus,
+.modificar-salon select:focus {
   border-color: #20321E;
   outline: none;
   box-shadow: 0 0 5px rgba(32, 50, 30, 0.5);
