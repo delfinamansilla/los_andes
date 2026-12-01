@@ -15,7 +15,7 @@ const Login: React.FC = () => {
   const [isRecovering, setIsRecovering] = useState(false); 
 
   const handleClick = () => setIsVisible(!isVisible);
-  //puse el handle recuperar
+
   const handleRecuperar = async (e: React.FormEvent) => {
       e.preventDefault();
       setError(null); setSuccess(null);
@@ -101,6 +101,10 @@ const Login: React.FC = () => {
     e.preventDefault();
     setError(null);
     setSuccess(null);
+	if (!mail.trim() || !contrasenia) {
+      setError('Debe completar todos los campos.');
+      return;
+    }
 
     try {
       const params = new URLSearchParams();
@@ -175,7 +179,7 @@ const Login: React.FC = () => {
             
             <h3>{isRecovering ? "Recuperar Contraseña" : "Iniciar Sesión"}</h3>
             
-            <form onSubmit={isRecovering ? handleRecuperar : handleSubmit} noValidate={isRecovering}>
+            <form onSubmit={isRecovering ? handleRecuperar : handleSubmit} noValidate>
               
               <input
                 type="email"
