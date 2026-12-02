@@ -27,9 +27,7 @@ public class LogicCuota {
     public void add(Cuota c) throws Exception {
         validarCuota(c);
 
-        int anioActual = LocalDate.now().getYear();
-        int periodoCompleto = anioActual * 100 + c.getNro_cuota();
-        c.setNro_cuota(periodoCompleto); 
+        
 
         Cuota existente = dc.getByNroCuota(c.getNro_cuota());
         
