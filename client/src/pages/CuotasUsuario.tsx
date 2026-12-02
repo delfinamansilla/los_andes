@@ -347,7 +347,7 @@ const CuotasUsuario: React.FC = () => {
                         const estado = getEstadoPago(c.id);
                         const montoBase = getMontoCuota(c.id);
                         
-                        const fechaVenc = new Date(c.fecha_vencimiento);
+                        const fechaVenc = new Date(c.fecha_vencimiento + 'T00:00:00');
                         fechaVenc.setHours(0, 0, 0, 0); 
                         
                         const hoy = new Date();
@@ -355,7 +355,7 @@ const CuotasUsuario: React.FC = () => {
 
                         let fechaDePago = null;
                         if (estado.pagado && estado.fecha) {
-                            fechaDePago = new Date(estado.fecha);
+                            fechaDePago = new Date(estado.fecha + 'T00:00:00');
                             fechaDePago.setHours(0, 0, 0, 0);
                         }
 
@@ -393,7 +393,7 @@ const CuotasUsuario: React.FC = () => {
                                     )}
                                 </td>
                                 
-                                <td>{new Date(c.fecha_vencimiento).toLocaleDateString()}</td>
+                                <td>{new Date(c.fecha_vencimiento + 'T00:00:00').toLocaleDateString()}</td>
                                 
                                 <td className="text-monto">
                                   $ {montoFinal.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -422,7 +422,7 @@ const CuotasUsuario: React.FC = () => {
                                 
                                 <td>
                                     {estado.pagado && estado.fecha
-                                        ? new Date(estado.fecha).toLocaleDateString() 
+                                        ? new Date(estado.fecha + 'T00:00:00').toLocaleDateString() 
                                         : '-'}
                                 </td>
                                 
