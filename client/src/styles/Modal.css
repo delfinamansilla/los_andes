@@ -61,17 +61,16 @@
 }
 
 
-.btn-confirm {
+.modal .modal-buttons .btn-confirm {
   background-color: #20321E;
   color: #DDD8CA;
 }
 
-.btn-confirm:hover {
+.modal .modal-buttons .btn-confirm:hover {
   background-color: #466245;
   transform: translateY(-2px); 
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
-
 
 .btn-cancel {
   background-color: transparent;

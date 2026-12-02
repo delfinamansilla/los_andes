@@ -41,7 +41,7 @@ const AgregarPartido: React.FC = () => {
 	      const canchasData = await canchaRes.json();
 
 	      setActividades(actividadesData);
-	      setCanchas(canchasData);
+	      setCanchas(canchasData.filter((c: any) => c.estado));
 	    } catch (err) {
 	      console.error('Error al cargar datos:', err);
 	    }
