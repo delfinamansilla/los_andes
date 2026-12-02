@@ -186,12 +186,16 @@ const AgregarHorario: React.FC = () => {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error("Error al actualizar horario");
+	  if (!response.ok) {
+	    const data = await response.json().catch(() => ({}));
+	    throw new Error(data.error || "Error al actualizar horario");
+	  }
 
       await cargarHorarios(actividad.id);
       setEditandoId(null);
     } catch (error) {
-      console.error("❌ Error actualizando horario:", error);
+		console.error("❌ Error actualizando horario:", error);
+		setMensaje(error instanceof Error ? error.message : "Error al actualizar horario");
     }
   };
 

@@ -185,6 +185,7 @@ const ListadoProfesor: React.FC = () => {
           titulo="Información"
           mensaje={infoModal.mensaje}
           textoConfirmar="Aceptar"
+		  mostrarCancelar={false}
           onConfirmar={cerrarInfoModal}
           onCancelar={cerrarInfoModal} 
         />

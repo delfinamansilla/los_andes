@@ -63,6 +63,11 @@ public class LogicHorario {
         }
 
         validarHorario(h);
+        Actividad act = da.getOne(h.getIdActividad());
+        List<String> conflictos = dh.verificarConflictos(h, act.getIdProfesor(), act.getIdCancha());
+        if (!conflictos.isEmpty()) {
+            throw new Exception(String.join(" ", conflictos));
+        }
         dh.update(h);
     }
 
