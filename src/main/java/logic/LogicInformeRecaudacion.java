@@ -67,7 +67,12 @@ public class LogicInformeRecaudacion {
                 }
 
                 if (monto != null) {
-                    ir.setMonto(monto.getMonto());
+                    double montoPagado = monto.getMonto();
+                    if (cuota != null && pago.getFecha_pago() != null
+                            && pago.getFecha_pago().isAfter(cuota.getFecha_vencimiento())) {
+                        montoPagado = Math.round(montoPagado * 1.10 * 100) / 100.0;
+                    }
+                    ir.setMonto(montoPagado);
                 }
 
                 ir.setFechaPago(

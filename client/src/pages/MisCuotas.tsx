@@ -158,6 +158,11 @@ const MisCuotas: React.FC = () => {
     }
   }, [location, navigate, cargarDatos]);
 
+  const hoyStr = new Date().toLocaleDateString('en-CA');
+  const estaVencida = (c: CuotaProcesada) => !c.estaPagada && hoyStr > c.fecha_vencimiento;
+  const montoAPagar = (c: CuotaProcesada) =>
+    estaVencida(c) ? Math.round(c.monto * 1.10 * 100) / 100 : c.monto;
+
   const formatearPeriodo = (nro: number) => {
     if (!nro) return "N/A";
     const anio = Math.floor(nro / 100);
@@ -166,7 +171,6 @@ const MisCuotas: React.FC = () => {
     return `${meses[mes]} ${anio}`;
   };
 
-  // REDIRECCIÓN DIRECTA A MERCADO PAGO
   const handlePagar = (cuota: CuotaProcesada) => {
     if (!usuario.id) {
       alert("Error: No se pudo identificar al usuario.");
@@ -179,7 +183,7 @@ const MisCuotas: React.FC = () => {
     params.append('action', 'crear_orden_pago');
     params.append('id_usuario', usuario.id);
     params.append('id_cuota', String(cuota.id_cuota));
-    params.append('monto', String(cuota.monto));
+    params.append('monto', String(montoAPagar(cuota)));
 
     fetch(`${API_URL}/pagocuota`, {
       method: 'POST',
@@ -248,7 +252,14 @@ const MisCuotas: React.FC = () => {
                   <tr key={cuota.id_cuota}>
                     <td>{formatearPeriodo(cuota.nro_cuota)}</td>
                     <td>{cuota.fecha_vencimiento}</td>
-                    <td>${cuota.monto.toFixed(2)}</td>
+					<td>
+					  ${montoAPagar(cuota).toFixed(2)}
+					  {estaVencida(cuota) && (
+					    <span style={{ display: 'block', fontSize: '0.8rem', color: '#b91c1c' }}>
+					      Vencida (Interés 10%)
+					    </span>
+					  )}
+					</td>
                     <td>
                       <span className={`estado-badge ${cuota.estaPagada ? 'estado-pagado' : 'estado-pendiente'}`}>
                         {cuota.estaPagada ? 'Pagado' : 'Pendiente'}
