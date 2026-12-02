@@ -38,14 +38,14 @@ const InicioAdmin: React.FC = () => {
               <span className="numero-guia">1</span>
               <div className="contenido-guia">
                 <h5>Registrar nuevos socios</h5>
-                <p>Agrega miembros al sistema y asigna membresías</p>
+                <p>Revisá y aprobá las solicitudes de nuevos socios</p>
               </div>
             </div>
             <div className="item-guia">
               <span className="numero-guia">2</span>
               <div className="contenido-guia">
                 <h5>Gestionar reservas de canchas</h5>
-                <p>Aprueba, modifica o cancela reservas pendientes</p>
+                <p>Consultá los alquileres de cada cancha y salón</p>
               </div>
             </div>
             <div className="item-guia">
@@ -59,7 +59,7 @@ const InicioAdmin: React.FC = () => {
               <span className="numero-guia">4</span>
               <div className="contenido-guia">
                 <h5>Revisar estado de pagos</h5>
-                <p>Consulta cuotas pendientes y genera recordatorios</p>
+                <p>Consultá el estado de cuenta de cada socio y registrá pagos</p>
               </div>
             </div>
 			<div className="item-guia">
@@ -90,8 +90,8 @@ const InicioAdmin: React.FC = () => {
 			      <span className="numero-guia">7</span>
 
 			      <div className="contenido-guia">
-			          <h5>Informe de ocupacion</h5>
-			          <p>Consultar la ocupacion de las canchas y salones</p>
+			          <h5>Informe de ocupación</h5>
+			          <p>Consultar la ocupación de las canchas y salones</p>
 			      </div>
 			  </div>			  
           </div>

@@ -147,7 +147,7 @@ const AlquilarCancha: React.FC = () => {
             <input
               type="date"
               value={fecha}
-              min={new Date().toISOString().split('T')[0]}
+              min={new Date().toLocaleDateString('en-CA')}
               onChange={(e) => handleFechaChange(e.target.value)}
               className="inp"
             />

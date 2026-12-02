@@ -21,7 +21,7 @@ interface AlquilerConUsuario {
 
 interface Cancha {
   id: number;
-  nombre: string;
+  nro_cancha: number;
 }
 
 const AlquileresCanchasAdmin = () => {
@@ -119,7 +119,7 @@ const AlquileresCanchasAdmin = () => {
 
       <div className="admin-container">
 
-        {cancha && <h2>Alquileres: {cancha.nombre}</h2>}
+        {cancha && <h2>Alquileres: Cancha {cancha.nro_cancha}</h2>}
 
         {error && <div className="error-msg">{error}</div>}
         {loading && <p className="loading-msg">Cargando alquileres...</p>}

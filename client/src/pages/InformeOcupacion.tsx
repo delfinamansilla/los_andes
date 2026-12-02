@@ -19,7 +19,7 @@ interface InformeOcupacionData {
 }
 
 export default function InformeOcupacion() {
-  const hoy = new Date().toISOString().split("T")[0];
+  const hoy = new Date().toLocaleDateString('en-CA');
 
 
   const [datos, setDatos] = useState<InformeOcupacionData[]>([]);
