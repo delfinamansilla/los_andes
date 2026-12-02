@@ -70,7 +70,11 @@ const EstadoCuentaWidget: React.FC = () => {
       const pendientes = datosCombinados.filter(c => !c.estaPagada);
       setCuotasPendientes(pendientes);
 
-      const deuda = pendientes.reduce((sum, c) => sum + c.monto, 0);
+	  const hoyStr = new Date().toLocaleDateString('en-CA');
+	  const deuda = pendientes.reduce(
+	    (sum, c) => sum + (hoyStr > c.fecha_vencimiento ? Math.round(c.monto * 1.10 * 100) / 100 : c.monto),
+	    0
+	  );
       setTotalDeuda(deuda);
 
       const pagadas = datosCombinados
