@@ -19,7 +19,9 @@ public class LogicConfiguracion {
     public void setCupo(int nuevoCupo) throws Exception {
         if (nuevoCupo < 0) throw new Exception("El cupo no puede ser negativo.");
 
-        int sociosActivos = du.getCantSociosActivos();
+        int sociosActivos = (int) du.getAll().stream()
+                .filter(u -> "socio".equalsIgnoreCase(u.getRol()) && u.isEstado())
+                .count();
         
         if (nuevoCupo < sociosActivos) {
             throw new Exception("No puedes bajar el cupo a " + nuevoCupo + 

@@ -91,4 +91,33 @@ public class DataPreReserva {
 	        stmt.executeUpdate();
 	    }
 	}
+	public java.util.LinkedList<PreReserva> getPendientesBySalon(int idSalon) throws Exception {
+	    String sql = "SELECT * FROM reserva_pendiente WHERE id_salon = ? AND expiracion > NOW()";
+	    java.util.LinkedList<PreReserva> lista = new java.util.LinkedList<>();
+	    Connection conn = DbConnector.getInstancia().getConn();
+	    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        stmt.setInt(1, idSalon);
+	        ResultSet rs = stmt.executeQuery();
+	        while (rs.next()) {
+	            PreReserva p = new PreReserva();
+	            p.setId(rs.getInt("id"));
+	            p.setIdSalon(rs.getInt("id_salon"));
+	            p.setIdUsuario(rs.getInt("id_usuario"));
+	            p.setFecha(rs.getDate("fecha").toLocalDate());
+	            p.setHoraDesde(rs.getTime("hora_desde").toLocalTime());
+	            p.setHoraHasta(rs.getTime("hora_hasta").toLocalTime());
+	            lista.add(p);
+	        }
+	    }
+	    return lista;
+	}
+
+	public void deleteById(int id) throws Exception {
+	    String sql = "DELETE FROM reserva_pendiente WHERE id = ?";
+	    Connection conn = DbConnector.getInstancia().getConn();
+	    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+	        stmt.setInt(1, id);
+	        stmt.executeUpdate();
+	    }
+	}
 }

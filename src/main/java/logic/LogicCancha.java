@@ -56,7 +56,7 @@ public class LogicCancha {
         dataCancha.add(c);
     }
 
-    public void update(Cancha c) throws Exception {
+    public int update(Cancha c) throws Exception {
         validarCancha(c);
         Cancha existente = dataCancha.getOne(c.getId());
         if (existente == null) {
@@ -68,6 +68,10 @@ public class LogicCancha {
             }
         }
         dataCancha.update(c);
+        if (existente.isEstado() && !c.isEstado()) {
+            return new LogicCancelacionReservas().cancelarReservasCancha(c);
+        }
+        return 0;
     }
 
     public void delete(int id) throws Exception {

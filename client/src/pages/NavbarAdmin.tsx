@@ -100,7 +100,7 @@ const NavbarAdmin: React.FC = () => {
 				<hr />
 				<li>
 				<button onClick={() => navigate('/informe-ocupacion')}>
-					Informe de ocupacion
+					Informe de ocupación
 				</button>
 				</li>
               </ul>

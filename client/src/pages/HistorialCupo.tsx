@@ -47,7 +47,6 @@ const HistorialCupo = () => {
           <table className="data-table">
             <thead>
               <tr>
-                <th>ID</th>
                 <th>Valor del Cupo</th>
                 <th>Fecha de Aplicación</th>
               </tr>
@@ -55,7 +54,7 @@ const HistorialCupo = () => {
             <tbody>
               {historial.map((h: any) => (
                 <tr key={h.id}>
-                  <td>#{h.id}</td>
+
                   <td><strong>{h.valor} Socios</strong></td>
                   <td>{formatearFecha(h.fechaCambio)}</td>
                 </tr>

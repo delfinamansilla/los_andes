@@ -41,8 +41,8 @@ const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectEle
     e.preventDefault();
     setError(null);
     setSuccess(null);
-	const { nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia } = formData;
-	    if (![nombre_completo, dni, telefono, mail, fecha_nacimiento, contrasenia].every(v => v.trim() !== '')) {
+	const { nombre_completo, dni, cod_pais, telefono, mail, fecha_nacimiento, contrasenia } = formData;
+	if (![nombre_completo, dni, cod_pais, telefono, mail, fecha_nacimiento, contrasenia].every(v => v.trim() !== '')) {
 	      setError('Debe completar todos los campos para continuar');
 	      return;
 	    }

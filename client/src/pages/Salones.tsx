@@ -9,6 +9,7 @@ interface Salon {
   nombre: string;
   capacidad: number;
   descripcion: string;
+  estado: boolean;
   imagen: string | null;
 }
 
@@ -63,10 +64,12 @@ const Salones: React.FC = () => {
                 )}
 
                 <p><strong>Capacidad:</strong> {s.capacidad} personas</p>
-                <p><strong>Descripción:</strong> {s.descripcion}</p>
+				<p><strong>Descripción:</strong> {s.descripcion}</p>
+				<p><strong>Estado:</strong> {s.estado ? 'Disponible' : 'No disponible'}</p>
 
-                <button
-                  className="btn-disponibilidad"
+				<button
+				  className="btn-disponibilidad"
+				  disabled={!s.estado}
                   onClick={() => window.location.href = `/alquiler_salon/${s.id}`}
                 >
                   Ver disponibilidad de alquiler

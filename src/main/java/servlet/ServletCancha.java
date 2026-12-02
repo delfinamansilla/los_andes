@@ -165,11 +165,11 @@ public class ServletCancha extends HttpServlet {
                     c.setTamanio(Float.parseFloat(request.getParameter("tamanio")));
                     c.setEstado(Boolean.parseBoolean(request.getParameter("estado")));
 
-                    logicCancha.update(c);
+                    int cancelados = logicCancha.update(c);
 
                     response.setContentType("application/json");
                     response.setCharacterEncoding("UTF-8");
-                    response.getWriter().write("{\"status\":\"ok\"}");
+                    response.getWriter().write("{\"status\":\"ok\",\"cancelados\":" + cancelados + "}");
                     break;
                 }
 

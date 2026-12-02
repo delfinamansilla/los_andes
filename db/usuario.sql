@@ -12,3 +12,5 @@ ALTER TABLE profesor ADD UNIQUE (dni);
 -- Fecha alta usuarios
 ALTER TABLE usuario ADD fecha_alta DATE NULL;
 UPDATE usuario SET fecha_alta = '2025-01-01' WHERE id > 0;
+-- Estado del salón
+ALTER TABLE salon ADD estado TINYINT(1) NOT NULL DEFAULT 1;

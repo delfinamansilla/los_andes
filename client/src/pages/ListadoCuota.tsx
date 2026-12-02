@@ -135,8 +135,8 @@ const ListadoCuotas: React.FC = () => {
                 return (
                   <tr key={c.id}>
                     <td className="text-bold">Cuota Mensual {c.nro_cuota}</td>
-					<td>{new Date(c.fecha_cuota).toLocaleDateString()}</td>
-                    <td>{new Date(c.fecha_vencimiento).toLocaleDateString()}</td>
+					<td>{c.fecha_cuota.split('-').reverse().join('/')}</td>
+					<td>{c.fecha_vencimiento.split('-').reverse().join('/')}</td>
                     <td className="text-monto">
                       {monto > 0 
                         ? `$ ${monto.toLocaleString('es-AR', { minimumFractionDigits: 2 })}` 

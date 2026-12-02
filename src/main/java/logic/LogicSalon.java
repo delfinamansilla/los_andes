@@ -52,7 +52,7 @@ public class LogicSalon {
      * @param s El salón con los datos actualizados.
      * @throws Exception Si alguna validación falla o no se encuentra el salón.
      */
-    public void update(Salon s) throws Exception {
+    public int update(Salon s) throws Exception {
         if (s.getId() <= 0) {
             throw new Exception("El ID del salón no es válido.");
         }
@@ -70,6 +70,10 @@ public class LogicSalon {
         }
 
         ds.update(s);
+        if (existente.isEstado() && !s.isEstado()) {
+            return new LogicCancelacionReservas().cancelarReservasSalon(s);
+        }
+        return 0;
     }
 
     /**

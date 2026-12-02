@@ -3,6 +3,7 @@ import NavbarAdmin from './NavbarAdmin';
 import { useNavigate } from 'react-router-dom';
 import '../styles/ModificarCancha.css';
 import { API_URL } from "../config";
+import Modal from './Modal';
 
 interface Cancha {
   id: number;
@@ -24,6 +25,7 @@ const ModificarCancha: React.FC = () => {
   const [descripcion, setDescripcion] = useState('');
   const [tamanio, setTamanio] = useState(0);
   const [estado, setEstado] = useState(true);
+  const [mostrarModal, setMostrarModal] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('canchaSeleccionada');
@@ -40,8 +42,17 @@ const ModificarCancha: React.FC = () => {
     setEstado(c.estado);
   }, [navigate]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!cancha) return;
+    if (cancha.estado && !estado) {
+      setMostrarModal(true);
+      return;
+    }
+    guardar();
+  };
+
+  const guardar = async () => {
     if (!cancha) return;
 
     const params = new URLSearchParams();
@@ -61,9 +72,12 @@ const ModificarCancha: React.FC = () => {
       });
 
       if (res.ok) {
-        setMensajeExito('Cancha actualizada correctamente');
-        localStorage.removeItem('canchaSeleccionada');
-        setTimeout(() => navigate('/canchas-admin'), 2000);
+		const data = await res.json().catch(() => ({}));
+		setMensajeExito(data.cancelados > 0
+		  ? `Cancha actualizada correctamente. Se cancelaron ${data.cancelados} reservas y se avisó por mail a los socios.`
+		  : 'Cancha actualizada correctamente');
+		localStorage.removeItem('canchaSeleccionada');
+		setTimeout(() => navigate('/canchas-admin'), 4000);
       } else {
 		const data = await res.json().catch(() => ({}));
 		setMensajeError(data.error || 'Error al actualizar la cancha');
@@ -79,8 +93,16 @@ const ModificarCancha: React.FC = () => {
   if (!cancha) return <p>Cargando cancha...</p>;
 
   return (
-    <div className="pag-modificar">
-      <NavbarAdmin />
+	<div className="pag-modificar">
+	  <NavbarAdmin />
+	  {mostrarModal && (
+	    <Modal
+	      titulo="Confirmar cambio de estado"
+	      mensaje="Al marcar la cancha como no disponible se cancelarán todas sus reservas futuras y se avisará por mail a los socios. ¿Desea continuar?"
+	      onConfirmar={() => { setMostrarModal(false); guardar(); }}
+	      onCancelar={() => setMostrarModal(false)}
+	    />
+	  )}
 
       <div className="contenido-cancha">
 

@@ -13,10 +13,19 @@ const ConfigurarCupo = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setMensajeExito('');
-    setMensajeError('');
+	setMensajeExito('');
+	setMensajeError('');
 
-    try {
+	if (String(nuevoCupo).trim() === '') {
+	  setMensajeError('Debe ingresar el nuevo cupo.');
+	  return;
+	}
+	if (!/^-?\d+$/.test(String(nuevoCupo).trim())) {
+	  setMensajeError('El cupo debe ser un número entero.');
+	  return;
+	}
+
+	try {
       const res = await fetch(`${API_URL}/configuracion?action=update_cupo&valor=${nuevoCupo}`, { 
         method: 'POST' 
       });
@@ -54,7 +63,7 @@ const ConfigurarCupo = () => {
             {mensajeError && <p className="mensaje-error">{mensajeError}</p>}
           </div>
           
-          <form onSubmit={handleSubmit} className="configurar-group">
+            <form onSubmit={handleSubmit} className="configurar-group" noValidate>
             <label htmlFor="cupo">Nuevo Cupo Máximo:</label>
             <input 
               id="cupo"
