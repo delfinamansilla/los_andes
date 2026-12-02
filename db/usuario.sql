@@ -9,3 +9,6 @@ ALTER TABLE profesor ADD COLUMN dni VARCHAR(8) NULL AFTER nombre_completo;
 UPDATE profesor SET dni = LPAD(id, 8, '0') WHERE dni IS NULL;
 ALTER TABLE profesor MODIFY dni VARCHAR(8) NOT NULL;
 ALTER TABLE profesor ADD UNIQUE (dni);
+-- Fecha alta usuarios
+ALTER TABLE usuario ADD fecha_alta DATE NULL;
+UPDATE usuario SET fecha_alta = '2025-01-01' WHERE id > 0;
