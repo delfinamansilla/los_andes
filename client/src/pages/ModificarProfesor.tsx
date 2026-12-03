@@ -66,8 +66,11 @@ const ModificarProfesor: React.FC = () => {
       const data = await response.json();
 
       if (response.ok && data.status === 'ok') {
-        setSuccess('¡Profesor actualizado correctamente!');
-      } else {
+		  setSuccess('¡Profesor actualizado correctamente!');
+		  setTimeout(() => {
+		    navigate('/listado-profesor');
+		  }, 1500);
+		} else {
         throw new Error(data.message || 'Error al actualizar el profesor.');
       }
     } catch (err: any) {
