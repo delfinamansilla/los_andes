@@ -110,13 +110,13 @@ const CuotasUsuario: React.FC = () => {
 
     if (fechaDesdeAplicada) {
       lista = lista.filter(
-        (cuota) => cuota.fecha_cuota >= fechaDesdeAplicada
+        (cuota) => cuota.fecha_vencimiento >= fechaDesdeAplicada
       );
     }
 
     if (fechaHastaAplicada) {
       lista = lista.filter(
-        (cuota) => cuota.fecha_cuota <= fechaHastaAplicada
+        (cuota) => cuota.fecha_vencimiento <= fechaHastaAplicada
       );
     }
 
@@ -324,7 +324,7 @@ const CuotasUsuario: React.FC = () => {
 
 	  </div>
 	    
-	  {cuotas.length === 0 ? (
+	  {cuotasFiltradas.length === 0 ? (
 			
 			
             <p style={{color: 'white', textAlign: 'center'}}>No hay cuotas en el sistema para el período seleccionado.</p>
