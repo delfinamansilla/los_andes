@@ -160,8 +160,10 @@ const MisCuotas: React.FC = () => {
 
   const hoyStr = new Date().toLocaleDateString('en-CA');
   const estaVencida = (c: CuotaProcesada) => !c.estaPagada && hoyStr > c.fecha_vencimiento;
+  const pagadaConRecargo = (c: CuotaProcesada) =>
+    c.estaPagada && !!c.fecha_pago && c.fecha_pago > c.fecha_vencimiento;
   const montoAPagar = (c: CuotaProcesada) =>
-    estaVencida(c) ? Math.round(c.monto * 1.10 * 100) / 100 : c.monto;
+    (estaVencida(c) || pagadaConRecargo(c)) ? Math.round(c.monto * 1.10 * 100) / 100 : c.monto;
 
   const formatearPeriodo = (nro: number) => {
     if (!nro) return "N/A";
@@ -254,11 +256,16 @@ const MisCuotas: React.FC = () => {
                     <td>{cuota.fecha_vencimiento}</td>
 					<td>
 					  ${montoAPagar(cuota).toFixed(2)}
-					  {estaVencida(cuota) && (
-					    <span style={{ display: 'block', fontSize: '0.8rem', color: '#b91c1c' }}>
-					      Vencida (Interés 10%)
-					    </span>
-					  )}
+					    {estaVencida(cuota) && (
+					      <span style={{ display: 'block', fontSize: '0.8rem', color: '#b91c1c' }}>
+					        Vencida (Interés 10%)
+					      </span>
+					    )}
+					    {pagadaConRecargo(cuota) && (
+					      <span style={{ display: 'block', fontSize: '0.8rem', color: '#555' }}>
+					        Pagado con recargo (10%)
+					      </span>
+					    )}
 					</td>
                     <td>
                       <span className={`estado-badge ${cuota.estaPagada ? 'estado-pagado' : 'estado-pendiente'}`}>
